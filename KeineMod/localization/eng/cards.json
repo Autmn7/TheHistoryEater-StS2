@@ -134,7 +134,7 @@
   "KEINEMOD-FLOW_OF_HISTORY.title": "Flow of History",
   "KEINEMOD-FLOW_OF_HISTORY.artist": "pexel.com",
 
-  "KEINEMOD-DUAL_FORM.description": "Your cards' {HumanOpen}Human{HumanClose} and {HakuOpen}Hakutaku{HakuClose} effects are considered triggered simultaneously at ALL time.",
+  "KEINEMOD-DUAL_FORM.description": "Your cards' {HumanOpen}Human{HumanClose} and {HakuOpen}Hakutaku{HakuClose} effects are considered triggered simultaneously at ALL time.\nChoose 1 of 3 {IfUpgraded:show:[gold]Upgraded[/gold] |}cards that has both {HumanOpen}Human{HumanClose} and {HakuOpen}Hakutaku{HakuClose} effects to [gold]Create[/gold].",
   "KEINEMOD-DUAL_FORM.title": "Dual Form",
   "KEINEMOD-DUAL_FORM.artist": "つかさ",
   "DualForm.tlnotes": "Keine is somehow in both her forms at once. This is a Form card, so follow the format/wording of other Forms like Demon Form, Echo Form etc. I believe in Japanese it should be XX化.",

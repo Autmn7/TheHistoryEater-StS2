@@ -95,7 +95,7 @@
   "KEINEMOD-FLOW_OF_HISTORY.description": "给予{HistoricalGapPower:diff()}层[gold]历史之隙[/gold]。\n[gold]创造[/gold]{Cards:diff()}张[gold]流[/gold]。\n被[gold]吞噬[/gold]：抽{Consumed:diff()}张牌。",
   "KEINEMOD-FLOW_OF_HISTORY.title": "历史湍流",
   "KEINEMOD-FLOW_OF_HISTORY.artist": "pexel.com",
-  "KEINEMOD-DUAL_FORM.description": "你所有牌的{HumanOpen}人类{HumanClose}和{HakuOpen}白泽{HakuClose}效果视为永久同时触发。",
+  "KEINEMOD-DUAL_FORM.description": "你所有牌的{HumanOpen}人类{HumanClose}和{HakuOpen}白泽{HakuClose}效果视为永久同时触发。\n从3张{IfUpgraded:show:已[gold]升级[/gold]的}同时具有{HumanOpen}人类{HumanClose}和{HakuOpen}白泽{HakuClose}效果的牌中选择1张[gold]创造[/gold]。",
   "KEINEMOD-DUAL_FORM.title": "双重形态",
   "KEINEMOD-DUAL_FORM.artist": "つかさ",
   "KEINEMOD-CONCEAL.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予{HistoricalGapPower:diff()}层[gold]历史之隙[/gold]。\n{HumanSec}{HumanOpen}人类{HumanClose}：[gold]格挡[/gold]保留一回合。{HumanSecEnd}\n{HakuSec}{HakuOpen}白泽{HakuClose}：敌人的[gold]历史之隙[/gold]一回合内不会衰减。{HakuSecEnd}",

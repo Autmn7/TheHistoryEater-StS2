@@ -95,7 +95,7 @@
   "KEINEMOD-FLOW_OF_HISTORY.description": "[gold]歴史の隔たり[/gold]{HistoricalGapPower:diff()}を与える。\n[gold]流れ[/gold]を{Cards:diff()}枚[gold]創造[/gold]する。\n[gold]記録時[/gold]: カードを{Consumed:diff()}枚引く。",
   "KEINEMOD-FLOW_OF_HISTORY.title": "歴史の流れ",
   "KEINEMOD-FLOW_OF_HISTORY.artist": "pexel.com",
-  "KEINEMOD-DUAL_FORM.description": "あなたのカードの{HumanOpen}人間{HumanClose}効果と{HakuOpen}白沢{HakuClose}効果は、常に同時に発動したものとして扱う。",
+  "KEINEMOD-DUAL_FORM.description": "あなたのカードの{HumanOpen}人間{HumanClose}効果と{HakuOpen}白沢{HakuClose}効果は、常に同時に発動したものとして扱う。\n{HumanOpen}人間{HumanClose}効果と{HakuOpen}白沢{HakuClose}効果の両方を持つ{IfUpgraded:show:[gold]アップグレード済み[/gold]の|}カード3枚から1枚選んで[gold]創造[/gold]する。",
   "KEINEMOD-DUAL_FORM.title": "双相化",
   "KEINEMOD-DUAL_FORM.artist": "つかさ",
   "KEINEMOD-CONCEAL.description": "{Block:diff()}[gold]ブロック[/gold]を得る。\n[gold]歴史の隔たり[/gold]{HistoricalGapPower:diff()}を与える。\n{HumanSec}{HumanOpen}人間{HumanClose}: [gold]ブロック[/gold]を1ターン持ち越す。{HumanSecEnd}\n{HakuSec}{HakuOpen}白沢{HakuClose}: 敵の[gold]歴史の隔たり[/gold]は1ターン減少しない。{HakuSecEnd}",
