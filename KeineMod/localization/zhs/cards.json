@@ -345,5 +345,10 @@
   "KEINEMOD-UNLIMITED_BLADE_WORKS.title": "无限剑制",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.artist": "よこはち",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipTitle": "竹林组",
-  "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "[red]藤原妹红[/red]获得的[gold]天丛云剑[/gold]打出前耗能为[blue]0[/blue]。"
+  "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "[red]藤原妹红[/red]获得的[gold]天丛云剑[/gold]打出前耗能为[blue]0[/blue]。",
+  "KEINEMOD-THOUGHT_STEAL.description": "将{Cards:diff()}张其他角色的{IfUpgraded:show:已[gold]升级[/gold]的|}卡牌加入你的[gold]手牌[/gold]。\n这些牌本回合耗能减1并获得[gold]虚无[/gold]和[gold]消耗[/gold]。",
+  "KEINEMOD-THOUGHT_STEAL.title": "思维窃取",
+  "KEINEMOD-THOUGHT_STEAL.artist": "久蒼穹",
+  "KEINEMOD-THOUGHT_STEAL.extraTipTitle": "多人模式",
+  "KEINEMOD-THOUGHT_STEAL.extraTipDescription": "选中队友时，改为：\n将其[gold]手牌[/gold]的（已[gold]升级[/gold]的）复制加入你的[gold]手牌[/gold]。这些牌本回合耗能减[blue]1[/blue]并获得[gold]虚无[/gold]和[gold]消耗[/gold]。\n[i]和我分享你的思维，快点！[/i]"
 }

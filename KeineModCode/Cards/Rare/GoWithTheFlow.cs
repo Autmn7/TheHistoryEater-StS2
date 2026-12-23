@@ -1,6 +1,7 @@
 ﻿using KeineMod.KeineModCode.Cards.Special;
 using KeineMod.KeineModCode.Commands;
 using KeineMod.KeineModCode.Powers;
+using KeineMod.KeineModCode.Scripts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,6 +14,7 @@ public class GoWithTheFlow : KeineModCard
     public GoWithTheFlow() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
         WithCards(1, 2);
+        WithKeywords(KeineKeywords.Create);
         WithTip(CardKeyword.Exhaust);
         WithTip(typeof(Flow));
     }
