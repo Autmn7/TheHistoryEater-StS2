@@ -72,6 +72,36 @@ public static class ReincarnationPowerCmd
             "TEST_SUBJECT_Phase3" =>
                 PowerCmd.Apply<GloryTestSubjectThreePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
+            // ==================== ACT 1: Gensokyo ====================
+            "GENSOKYOSPIRE-ALICE" =>
+                PowerCmd.Apply<GensokyoActOneAlicePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-MEDICINE" =>
+                PowerCmd.Apply<GensokyoActOneMedicinePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            // ==================== ACT 2: Gensokyo ====================
+            "GENSOKYOSPIRE-ARIYA" =>
+                PowerCmd.Apply<GensokyoActTwoAriyaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-AYA" =>
+                PowerCmd.Apply<GensokyoActTwoAyaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-MEGUMU" =>
+                PowerCmd.Apply<GensokyoActTwoMegumuPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            // ==================== ACT 3: Gensokyo ====================
+            "GENSOKYOSPIRE-RIN" =>
+                PowerCmd.Apply<GensokyoActThreeRinPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-SATORI" =>
+                PowerCmd.Apply<GensokyoActThreeSatoriPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-UTSUHO" =>
+                PowerCmd.Apply<GensokyoActThreeUtsuhoPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "GENSOKYOSPIRE-KOISHI" =>
+                PowerCmd.Apply<GensokyoActFourKoishiPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
             // Default fallback if an unexpected monster ID is encountered
             _ => Task.CompletedTask
         };

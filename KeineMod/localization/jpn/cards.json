@@ -345,5 +345,10 @@
   "KEINEMOD-UNLIMITED_BLADE_WORKS.title": "無限の剣製",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.artist": "よこはち",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipTitle": "絆魂",
-  "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "味方の[red]イモータル[/red]に加えられた[gold]天叢雲剣[/gold]は、プレイするまでコストが[blue]0[/blue]になる。"
+  "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "味方の[red]イモータル[/red]に加えられた[gold]天叢雲剣[/gold]は、プレイするまでコストが[blue]0[/blue]になる。",
+  "KEINEMOD-THOUGHT_STEAL.description": "他のキャラクターの{IfUpgraded:show:[gold]アップグレード済みの[/gold]|}カードを{Cards:diff()}枚、あなたの[gold]手札[/gold]に加える。\nこれらのカードはこのターン中、コストが1少なくなり、[gold]エセリアル[/gold]と[gold]廃棄[/gold]を持つ。",
+  "KEINEMOD-THOUGHT_STEAL.title": "思念奪取",
+  "KEINEMOD-THOUGHT_STEAL.artist": "久蒼穹",
+  "KEINEMOD-THOUGHT_STEAL.extraTipTitle": "マルチプレイ",
+  "KEINEMOD-THOUGHT_STEAL.extraTipDescription": "対象が他のプレイヤーの場合、代わりに：\n対象プレイヤーの[gold]手札[/gold]にあるカードのコピーを、[gold]アップグレード済み[/gold]の状態であなたの[gold]手札[/gold]に加える。これらのカードはこのターン中、コストが[blue]1[/blue]少なくなり、[gold]エセリアル[/gold]と[gold]廃棄[/gold]を持つ。\n[i]今すぐ私に考えを聞かせなさい！[/i]"
 }

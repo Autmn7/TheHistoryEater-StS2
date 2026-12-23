@@ -33,7 +33,7 @@ public class ForeignKnowledge : KeineModCard
         {
             var otherPools = Owner.UnlockState.CharacterCardPools.ToList();
             if (otherPools.Count > 1) otherPools.Remove(Owner.Character.CardPool);
-            cardPool = otherPools.SelectMany(pool => pool.AllCards);
+            cardPool = otherPools.SelectMany(pool => pool.AllCards).Where(c => c.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare);
         }
 
         // Filter out valid Attack choices

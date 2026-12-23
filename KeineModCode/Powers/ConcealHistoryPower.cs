@@ -8,7 +8,7 @@ namespace KeineMod.KeineModCode.Powers;
 
 public class ConcealHistoryPower : KeineModPower
 {
-    public override PowerType Type => PowerType.Buff;
+    public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
 

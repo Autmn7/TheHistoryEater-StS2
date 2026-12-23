@@ -14,6 +14,7 @@ public class DualForm : KeineModCard
 {
     public DualForm() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
+        WithKeywords(KeineKeywords.Create);
         WithTip(KeineKeywords.Human);
         WithTip(KeineKeywords.Hakutaku);
     }

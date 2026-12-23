@@ -1,20 +1,27 @@
-﻿using BaseLib.Utils;
+﻿using BaseLib.Patches.Hooks;
+using BaseLib.Utils;
 using Godot;
 using KeineMod.KeineModCode.Commands;
+using KeineMod.KeineModCode.Extensions;
 using KeineMod.KeineModCode.Powers;
 using KeineMod.KeineModCode.Powers.Reincarnation;
+using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -76,6 +83,15 @@ public class ReturningBridge : KeineModCard
                 "TEST_SUBJECT_Phase1" => HoverTipFactory.FromPowerWithPowerHoverTips<GloryTestSubjectOnePower>(),
                 "TEST_SUBJECT_Phase2" => HoverTipFactory.FromPowerWithPowerHoverTips<GloryTestSubjectTwoPower>(),
                 "TEST_SUBJECT_Phase3" => HoverTipFactory.FromPowerWithPowerHoverTips<GloryTestSubjectThreePower>(),
+                "GENSOKYOSPIRE-ALICE" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActOneAlicePower>(),
+                "GENSOKYOSPIRE-MEDICINE" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActOneMedicinePower>(),
+                "GENSOKYOSPIRE-ARIYA" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActTwoAriyaPower>(),
+                "GENSOKYOSPIRE-AYA" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActTwoAyaPower>(),
+                "GENSOKYOSPIRE-MEGUMU" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActTwoMegumuPower>(),
+                "GENSOKYOSPIRE-RIN" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActThreeRinPower>(),
+                "GENSOKYOSPIRE-SATORI" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActThreeSatoriPower>(),
+                "GENSOKYOSPIRE-UTSUHO" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActThreeUtsuhoPower>(),
+                "GENSOKYOSPIRE-KOISHI" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActFourKoishiPower>(),
                 _ => null
             };
 
@@ -104,7 +120,7 @@ public class ReturningBridge : KeineModCard
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/ceremonial_beast/ceremonial_beast_shrill");
                     VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_scream");
                     await PowerCmd.Apply<DivineCryPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "KIN_PRIEST":
@@ -114,7 +130,7 @@ public class ReturningBridge : KeineModCard
                     await DamageCmd.Attack(10).FromCard(this, cardPlay).TargetingAllOpponents(CombatState).WithAttackerAnim("AttackGrenade", 0.0f).WithAttackerFx(sfx: "event:/sfx/enemy/enemy_attacks/the_kin_priest/the_kin_priest_soul_grenade").WithWaitBeforeHit(1f, 1f).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NKinPriestGrenadeVfx.Create(t))).Execute(choiceContext);
                     await PowerCmd.Apply<FrailPower>(choiceContext, CombatState.HittableEnemies, 2, Owner.Creature, this);
                     await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 2, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "VANTOM":
@@ -123,7 +139,7 @@ public class ReturningBridge : KeineModCard
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0f, 0f, 0f, 0.9f), new Color(0f, 0f, 0f, 0.6f)));
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/vantom/vantom_extend_2");
                     await PowerCmd.Apply<SlipperyPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 // ============================================================
@@ -136,7 +152,7 @@ public class ReturningBridge : KeineModCard
                     await Cmd.Wait(0.8f);
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.5f, 0.5f, 0.5f, 0.9f), new Color(0.5f, 0.5f, 0.5f, 0.6f)));
                     await CreatureCmd.Heal(Owner.Creature, 5);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "SOUL_FYSH":
@@ -149,18 +165,18 @@ public class ReturningBridge : KeineModCard
                     await PowerCmd.Apply<IntangiblePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
                     var beckonCard = CombatState.CreateCard<Beckon>(Owner);
                     await CreateCmd.Execute(choiceContext, beckonCard, Owner, false, PileType.Discard);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "LAGAVULIN_MATRIARCH":
                     // RE: Lagavulin Matriarch [Soul Siphon]
                     // Effect: ALL enemies lose 2 Strength. Gain 2 Strength.
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/lagavulin_matriarch/lagavulin_matriarch_cast");
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.9f, 0.6f, 0.24f, 0.9f), new Color(0.9f, 0.6f, 0.24f, 0.6f)));
                     await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
                     await PowerCmd.Apply<StrengthPower>(choiceContext, CombatState.HittableEnemies, -2, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 // ============================================================
@@ -180,7 +196,7 @@ public class ReturningBridge : KeineModCard
                     var chosenCard = await CardSelectCmd.FromChooseACardScreen(choiceContext, options, Owner);
                     await ((IChoosable)chosenCard).OnChosen();
                     TalkCmd.Play(KnowledgeDemon._curseOfKnowledgeDoneLine, Owner.Creature, VfxColor.Gold, VfxDuration.Standard);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "CRUSHER":
@@ -191,7 +207,7 @@ public class ReturningBridge : KeineModCard
                     await CreatureCmd.GainBlock(Owner.Creature, 15, ValueProp.Move, cardPlay);
                     if (cardPlay.Target != null) await DamageCmd.Attack(15).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_heavy_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
                     await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "ROCKET":
@@ -207,14 +223,14 @@ public class ReturningBridge : KeineModCard
                         await Cmd.Wait(child.WaitTime);
                     }
                     if (cardPlay.Target != null) await DamageCmd.Attack(35).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "THE_INSATIABLE":
                     // RE: The Insatiable [Insatiable Hunger]
                     // Effect: Mark an enemy. Create 6 Horrific Pursuits to your Discard Pile. After playing all of them, marked enemy instantly dies (if it is a Boss, loses a proportion of HP instead).
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/the_insatiable/the_insatiable_liquify_ground");
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.73f, 0.56f, 0.3f, 0.9f), new Color(0.73f, 0.56f, 0.3f, 0.6f)));
                     VfxCmd.PlayOnCreatureCenter(Owner.Creature, "vfx/vfx_scream");
                     await Cmd.Wait(0.75f);
@@ -241,17 +257,17 @@ public class ReturningBridge : KeineModCard
                     await PowerCmd.Apply<FrailPower>(choiceContext, CombatState.HittableEnemies, 99, Owner.Creature, this);
                     await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 99, Owner.Creature, this);
                     await PowerCmd.Apply<VulnerablePower>(choiceContext, CombatState.HittableEnemies, 99, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "AEONGLASS":
                     // RE: Aeonglass [Sands of Time]
                     // Effect: Gain 3 Artifact. At the start of your turn, Time Shift 6.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.7f, 0.85f, 0.85f, 0.9f), new Color(0.7f, 0.85f, 0.85f, 0.6f)));
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     await PowerCmd.Apply<ArtifactPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
                     await PowerCmd.Apply<SandsOfTimePower>(choiceContext, Owner.Creature, 6, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "TEST_SUBJECT_Phase1":
@@ -259,9 +275,9 @@ public class ReturningBridge : KeineModCard
                     // Effect: Gain 2 Enrage this turn.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.86f, 0.86f, 0.4f, 0.9f), new Color(0.86f, 0.86f, 0.4f, 0.6f)));
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/test_subject/test_subject_bite");
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     await PowerCmd.Apply<TemporaryEnragePower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "TEST_SUBJECT_Phase2":
@@ -271,7 +287,7 @@ public class ReturningBridge : KeineModCard
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/test_subject/test_subject_revive_two_heads");
                     await Cmd.Wait(1.5f);
                     await PowerCmd.Apply<PainfulGapPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
 
                 case "TEST_SUBJECT_Phase3":
@@ -282,8 +298,135 @@ public class ReturningBridge : KeineModCard
                     await Cmd.Wait(1.5f);
                     await PowerCmd.Apply<IntangiblePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
                     await PowerCmd.Apply<NemesisAltPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
-                    await Cmd.Wait(0.5f);
+                    await Cmd.Wait(0.75f);
                     break;
+
+                // ============================================================
+                // ACT 1: GENSOKYOSPIRE
+                // ============================================================
+                case "GENSOKYOSPIRE-ALICE":
+                {
+                    // RE: Alice [Little Legion]
+                    // Effect: ALL players Summon 8.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.9f, 0.7f, 0.17f, 0.9f), new Color(0.9f, 0.7f, 0.17f, 0.6f)));
+                    foreach (var player in CombatState.Players)
+                        await OstyCmd.Summon(choiceContext, player, 8, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-MEDICINE":
+                {
+                    // RE: Medicine [Gassing Garden]
+                    // Effect: Apply 8 Poison to ALL enemies.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.52f, 0.34f, 0.65f, 0.9f), new Color(0.52f, 0.34f, 0.65f,  0.6f)));
+                    foreach (var enemy in CombatState.HittableEnemies)
+                    {
+                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely((Node) NSmokePuffVfx.Create(enemy, NSmokePuffVfx.SmokePuffColor.Purple));
+                        NCombatRoom.Instance.CombatVfxContainer.AddChildSafely((Node) NGaseousImpactVfx.Create(NCombatRoom.Instance.GetCreatureNode(enemy).VfxSpawnPosition, new Color(0.52f, 0.34f, 0.65f)));
+                    }
+                    await PowerCmd.Apply<PoisonPower>(choiceContext, CombatState.HittableEnemies, 8, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                // ============================================================
+                // ACT 2: GENSOKYOSPIRE
+                // ============================================================
+                case "GENSOKYOSPIRE-ARIYA":
+                {
+                    // RE: Ariya [Stone Goddess]
+                    // Effect: Retain your entire hand at the end of your turn. Strength and Dexterity cannot be reduced.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.55f, 0.35f, 0.25f, 0.9f), new Color(0.55f, 0.35f, 0.25f, 0.6f)));
+                    await PowerCmd.Apply<StoneGoddessPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-AYA":
+                {
+                    // RE: Aya [Peerless Wind God]
+                    // Effect: Discard any number of cards, then draw until your Hand is full.
+                    var hand = PileType.Hand.GetPile(Owner);
+                    if (hand.Cards.Count > 0)
+                    {
+                        List<CardModel> cardsToDiscard = (await CardSelectCmd.FromHandForDiscard(choiceContext, Owner, new CardSelectorPrefs(new LocString("card_selection", "TO_DISCARD_ANY_KEINE"), 0, 999999999), null, this)).ToList();
+                        if (cardsToDiscard.Any())
+                            await CardCmd.Discard(choiceContext, cardsToDiscard);
+                    }
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely((Node) NHorizontalLinesVfx.Create(new Color("FFFFFF80"), 1));
+                    SfxCmd.Play("event:/sfx/characters/ironclad/ironclad_whirlwind");
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.14f, 0.14f, 0.14f, 0.9f), new Color(0.14f, 0.14f, 0.14f, 0.6f)));
+                    await CardPileCmd.Draw(choiceContext, MaxHandSizePatch.GetMaxHandSize(Owner, CardPile.MaxCardsInHand) - Owner.PlayerCombatState.Hand.Cards.Count, Owner);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-MEGUMU":
+                {
+                    // RE: Megumu [Clear and Tranquil Wind and Moon]
+                    // Effect: Enchant your Hand with Glam.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.0f, 0.1f, 0.58f, 0.9f), new Color(0.0f, 0.1f, 0.58f, 0.6f)));
+                    foreach (var card in PileType.Hand.GetPile(Owner).Cards.ToList())
+                    {
+                        var glam = ModelDb.Enchantment<Glam>().ToMutable();
+                        if (glam.CanEnchant(card))
+                        {
+                            CardCmd.Enchant(glam, card, 1);
+                            TaskHelper.RunSafely(CardEnchantGlimmerVfx.Play(card));
+                        }
+                    }
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                // ============================================================
+                // ACT 3: GENSOKYOSPIRE
+                // ============================================================
+                case "GENSOKYOSPIRE-RIN":
+                {
+                    // RE: Rin [Vengeful Cat Spirit's Erratic Step]
+                    // Effect: Gain 4 Speedster. At the start of your turn, Create 1 Soul.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.56f, 0.15f, 0.22f, 0.9f), new Color(0.56f, 0.15f, 0.22f, 0.6f)));
+                    await PowerCmd.Apply<ControlSpiritsPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await PowerCmd.Apply<ErraticStepPower>(choiceContext, Owner.Creature, 4, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-SATORI":
+                {
+                    // RE: Satori [Terrible Souvenir]
+                    // Effect: At the start of your turn, Create 1 Thought Steal.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.8f, 0.45f, 0.62f, 0.9f), new Color(0.8f, 0.45f, 0.62f, 0.6f)));
+                    await PowerCmd.Apply<TerribleSouvenirPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-UTSUHO":
+                {
+                    // RE: Utsuho [Subterranean Sun]
+                    // Effect: At the start of your turn, Exhaust up to 1 card, gain Energy and Strength equal to its cost (minimum 1).
+                    SfxCmd.Play("se_alert.wav".SoundEffectPath());
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.8f, 0.47f, 0.13f, 0.9f), new Color(0.8f, 0.47f, 0.13f, 0.6f)));
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NFireBurstVfx.Create(Owner.Creature, 1f));
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NFireBurstVfx.Create(Owner.Creature, 1f));
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 6, Owner.Creature, this);
+                    await PowerCmd.Apply<SubterraneanSunPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "GENSOKYOSPIRE-KOISHI":
+                {
+                    // RE: Koishi [Subterranean Rose]
+                    // Effect: Whenever you play a card, if it is: an Attack, gain 1 Strength; a Skill, gain 1 Thorns; a Power, gain 1 Buffer; any other, trigger ALL three.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.65f, 0.9f, 0.55f, 0.9f), new Color(0.65f, 0.9f, 0.55f, 0.6f)));
+                    await PowerCmd.Apply<SubterraneanRosePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
 
                 default:
                     break;
@@ -293,5 +436,37 @@ public class ReturningBridge : KeineModCard
     public interface IChoosable
     {
         Task OnChosen();
+    }
+}
+
+
+internal static class CardEnchantGlimmerVfx
+{
+    public static async Task Play(CardModel model)
+    {
+        var cardNode = NCard.FindOnTable(model);
+        if (cardNode == null || !cardNode.IsInsideTree()) return;
+
+        var template = PreloadManager.Cache.GetScene(NCardEnchantVfx.ScenePath).Instantiate<NCardEnchantVfx>();
+        var sparkles = template.GetNode<GpuParticles2D>("%EnchantmentAppearSparkles");
+        template.RemoveChild(sparkles);
+        template.Free();
+
+        sparkles.Position = new Vector2(20f, 30f);
+        sparkles.ZIndex = 1;
+        cardNode.EnchantmentTab.AddChildSafely(sparkles);
+
+        try
+        {
+            SfxCmd.Play("event:/sfx/ui/enchant_shimmer");
+            var tween = cardNode.CreateTween();
+            tween.TweenCallback(Callable.From(() => sparkles.Emitting = true)).SetDelay(0.2);
+            tween.TweenProperty(sparkles, (NodePath)"position:x", (Variant)(sparkles.Position.X + 72f), 0.4).SetDelay(0.2);
+            await Cmd.Wait(2.2f);
+        }
+        finally
+        {
+            if (GodotObject.IsInstanceValid(sparkles)) sparkles.QueueFreeSafely();
+        }
     }
 }

@@ -32,22 +32,17 @@ public class Brainstorm : KeineModCard
         {
             var otherPools = Owner.UnlockState.CharacterCardPools.ToList();
             if (otherPools.Count > 1) otherPools.Remove(Owner.Character.CardPool);
-            cardPool = otherPools.SelectMany(pool => pool.AllCards);
+            cardPool = otherPools.SelectMany(pool => pool.AllCards).Where(c => c.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare);
         }
 
         // Filter out valid Attack choices
         var attackPool = cardPool.Where(c =>
-            c.Type == CardType.Attack &&
-            (!c.Tags.Contains(CardTag.OstyAttack) || Owner.IsOstyAlive) &&
-            c.BaseStarCost <= Owner.PlayerCombatState?.Stars
+            c.Type == CardType.Attack && (!c.Tags.Contains(CardTag.OstyAttack) || Owner.IsOstyAlive) && c.BaseStarCost <= Owner.PlayerCombatState?.Stars
         );
 
-        // Filter out valid Block Skill choices using your exact evaluation rule
+        // Filter out valid Block Skill choices
         var blockPool = cardPool.Where(c =>
-            c.Type == CardType.Skill &&
-            c.DynamicVars.ContainsKey("Block") &&
-            c.DynamicVars["Block"].BaseValue > 1 &&
-            c.BaseStarCost <= Owner.PlayerCombatState?.Stars
+            c.Type == CardType.Skill && c.DynamicVars.ContainsKey("Block") && c.DynamicVars["Block"].BaseValue > 1 && c.BaseStarCost <= Owner.PlayerCombatState?.Stars
         );
 
         // Roll 1 random distinct card from each pool based on combat RNG seed

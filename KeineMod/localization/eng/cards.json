@@ -142,7 +142,7 @@
   "KEINEMOD-CONCEAL.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {HistoricalGapPower:diff()} [gold]Historical Gap[/gold].\n{HumanSec}{HumanOpen}Human{HumanClose}: [gold]Block[/gold] is retained for a turn.{HumanSecEnd}\n{HakuSec}{HakuOpen}Hakutaku{HakuClose}: Enemy's [gold]Historical Gap[/gold] does not decay for a turn.{HakuSecEnd}",
   "KEINEMOD-CONCEAL.title": "Conceal",
   "KEINEMOD-CONCEAL.artist": "ZEKO",
-  "Conceal.tlnotes": "A reference to how Keine concealed the history of the Human Village to make it impossible to find in Imperishable Moon.",
+  "Conceal.tlnotes": "A reference to how Keine concealed the history of the Human Village to make it impossible to find in Imperishable Night.",
 
   "KEINEMOD-BORROWED_TREASURES.description": "Deal {Damage:diff()} damage.\nChoose a [gold]Sacred Scroll[/gold] to [gold]Create[/gold].",
   "KEINEMOD-BORROWED_TREASURES.title": "Borrowed Treasures",
@@ -477,5 +477,11 @@
   "KEINEMOD-UNLIMITED_BLADE_WORKS.artist": "よこはち",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipTitle": "Bond",
   "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "Any [gold]Heavenly Swords[/gold] added for ally [red]The Immortal[/red] cost [blue]0[/blue] until played.",
-  "UnlimitedBladeWorks.tlnotes": "A reference to Fate series."
+  "UnlimitedBladeWorks.tlnotes": "A reference to Fate series.",
+
+  "KEINEMOD-THOUGHT_STEAL.description": "Add {Cards:diff()} {IfUpgraded:show:[gold]Upgraded[/gold] |}cards from other characters into your [gold]Hand[/gold].\nThey cost 1 less this turn and have [gold]Ethereal[/gold] and [gold]Exhaust[/gold].",
+  "KEINEMOD-THOUGHT_STEAL.title": "Thought Steal",
+  "KEINEMOD-THOUGHT_STEAL.artist": "久蒼穹",
+  "KEINEMOD-THOUGHT_STEAL.extraTipTitle": "Multiplayer",
+  "KEINEMOD-THOUGHT_STEAL.extraTipDescription": "When targeting another player, instead:\nAdd ([gold]Upgraded[/gold]) copies of target player's [gold]Hand[/gold] into your [gold]Hand[/gold]. They cost [blue]1[/blue] less this turn and have [gold]Ethereal[/gold] and [gold]Exhaust[/gold].\n[i]Share your thoughts with me, NOW![/i]"
 }
