@@ -66,7 +66,7 @@
   "KEINEMOD-EPHEMERALITY_POWER.smartDescription": "付与後、所有者の[gold]エフェメラリティ[/gold]が次の値と等しい場合：\n[blue]1[/blue]：[gold]脱力[/gold][blue]1[/blue]を得る。\n[blue]3[/blue]：[gold]筋力[/gold][blue]3[/blue]を失う。\n[blue]7[/blue]：[gold]崩壊[/gold][blue]137[/blue]を得る。",
   "KEINEMOD-EPHEMERALITY_POWER.title": "エフェメラリティ",
   "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.description": "",
-  "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.smartDescription": "ターン開始時、他のキャラクターのアタックまたは[gold]ブロック[/gold]スキル[blue]3[/blue]枚から[blue]1[/blue]枚選び、[gold]博識[/gold]を付与して[gold]創造[/gold]する。この効果を[blue]{Amount}[/blue]回発動する。",
+  "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.smartDescription": "ターン開始時、[gold]オフクラス[/gold]のアタックまたは[gold]ブロック[/gold]スキル[blue]3[/blue]枚から[blue]1[/blue]枚を選び、[gold]博識[/gold]を付与して[gold]創造[/gold]する{Amount:choose(1):|。この効果を[blue]{}[/blue]回発動する}。",
   "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.title": "幻想郷伝説",
   "KEINEMOD-GO_WITH_THE_FLOW_POWER.description": "",
   "KEINEMOD-GO_WITH_THE_FLOW_POWER.smartDescription": "[gold]流れ[/gold]をプレイ可能にし、[gold]廃棄[/gold]を付与する。",

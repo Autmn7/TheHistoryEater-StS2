@@ -55,6 +55,8 @@
         <None Condition="Exists('Directory.Build.props')" Include="Directory.Build.props"/>
         <None Include=".gitignore"/>
         <None Include="KeineMod.json"/>
+        <None Include="KeineModCode\Scripts\KeineCardTrail.cs" />
+        <None Include="KeineModCode\Scripts\KeineCardTrailVfx.cs" />
         <None Include="project.godot"/>
         <None Include="KeineMod/**"/>
     </ItemGroup>

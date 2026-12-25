@@ -25,5 +25,9 @@
   
   "KEINEMOD-CURSED_KIMONO.description": "Whenever you [gold]Consume[/gold] a card, ALL enemies lose [blue]{Damage}[/blue] HP.",
   "KEINEMOD-CURSED_KIMONO.flavor": "The cause of the Great Fire of Meireki according to legend. Its owner is destined to perish.",
-  "KEINEMOD-CURSED_KIMONO.title": "Cursed Kimono"
+  "KEINEMOD-CURSED_KIMONO.title": "Cursed Kimono",
+
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.description": "Whenever you encounter a fight in [gold]?[/gold] rooms, heal [green]{Heal}[/green] HP and gain [blue]{Gold}[/blue] [gold]Gold[/gold].",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.flavor": "The Evil Dragon gifted this to Kosuzu, as the tax for using her Night Parade of One Hundred Demons Scroll.",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.title": "Evil Dragon's Gyotaku"
 }

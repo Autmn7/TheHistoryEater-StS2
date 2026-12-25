@@ -15,6 +15,7 @@ public class Brainstorm : KeineModCard
     public Brainstorm() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer)
     {
         WithKeywords(KeineKeywords.Create, CardKeyword.Exhaust);
+        WithTip(KeineKeywords.Offclass);
         WithTip(StaticHoverTip.Block);
         WithTip(KeineKeywords.Knowledgeable);
         WithTip(new TooltipSource(card => new HoverTip(new LocString("cards", Id.Entry + ".extraTipTitle"), new LocString("cards", Id.Entry + ".extraTipDescription"))));

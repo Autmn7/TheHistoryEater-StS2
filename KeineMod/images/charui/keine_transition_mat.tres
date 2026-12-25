@@ -1,0 +1,98 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="keine_transition.png" id="1_keine"]
+
+[sub_resource type="Shader" id="Shader_keine"]
+code = "shader_type canvas_item;
+
+// 0 = scene fully visible, 1 = solid black (same contract as the vanilla materials)
+uniform float threshold : hint_range(0,1);
+// >= 2.0 stretches internal phase progression to at least 100% slower per threshold step
+uniform float transition_slowness : hint_range(1.0, 8.0) = 2.0;
+uniform sampler2D transitionTex : repeat_disable;
+
+// Your silhouette art: a PNG with a transparent background. Only the alpha is used.
+uniform sampler2D figureTex : hint_default_transparent, filter_linear, repeat_disable;
+uniform float figure_height : hint_range(0.2, 1.5) = 0.92;   // fraction of screen height
+uniform vec2 figure_offset = vec2(0.0, 0.04);                // in screen heights, +y is down
+uniform vec2 hands_point = vec2(0.5, 0.56);                  // screen UV where the hands meet
+uniform float moon_radius : hint_range(0.05, 0.5) = 0.27;    // in screen heights
+
+float scaled_threshold() {
+    // At 2.0, threshold 0.0..1.0 maps to 0.0..0.5 (100% slower progression per step)
+    return clamp(threshold / max(transition_slowness, 1.0), 0.0, 1.0);
+}
+
+float phase(float t, float a, float b) {
+    return clamp((t - a) / (b - a), 0.0, 1.0);
+}
+
+float disc(vec2 p, vec2 c, float r) {
+    float d = length(p - c) - r;
+    float aa = max(fwidth(d), 0.0001);
+    return 1.0 - smoothstep(-aa, aa, d);
+}
+
+float ink(float falloff, float amount) {
+    return step(falloff, mix(-0.1, 1.1, amount));
+}
+
+void fragment() {
+    float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+    vec2 p = (SCREEN_UV - 0.5) * vec2(aspect, 1.0);
+    float falloff = 1.0 - texture(transitionTex, UV).r;
+    float t = scaled_threshold();
+
+    // 1. ink closes over the screen            0.00 - 0.18
+    float cover = ink(falloff, phase(t, 0.0, 0.18));
+
+    // 2. moon waxes from crescent to full      0.18 - 0.32
+    float wax = smoothstep(0.0, 1.0, phase(t, 0.18, 0.32));
+    // 3. full moon swells to fill the screen   0.33 - 0.43
+    float swell = pow(phase(t, 0.33, 0.43), 2.2);
+    float full_r = length(vec2(aspect, 1.0)) * 0.5 + 0.02;
+    float r = mix(moon_radius, full_r, swell);
+    float shadow = disc(p, vec2(-wax * r * 2.08, 0.0), r * 1.02);
+    float light = disc(p, vec2(0.0), r) * (1.0 - shadow * (1.0 - step(1.0, wax)));
+    light *= step(0.18, t);
+
+    // 5. black bloom from the clasped hands    0.68 - 0.80
+    float bloom = pow(phase(t, 0.68, 0.80), 1.6);
+    vec2 hands = (hands_point - 0.5) * vec2(aspect, 1.0);
+    float reach = length(abs(hands) + vec2(aspect, 1.0) * 0.5) + 0.02;
+    float night = disc(p, hands, bloom * reach) * step(0.68, t);
+    float bg = light * (1.0 - night);
+
+    // thin echo ring running ahead of the bloom
+    float ring_r = bloom * reach * 1.18 + 0.01;
+    float ring = disc(p, hands, ring_r + 0.012) - disc(p, hands, ring_r);
+    bg = mix(bg, 1.0 - bg, ring * step(0.68, t) * (1.0 - step(0.80, t)));
+
+    // 4. figures: black inside the moon, white outside it
+    vec2 tex_size = vec2(textureSize(figureTex, 0));
+    vec2 size = vec2(figure_height * tex_size.x / tex_size.y, figure_height);
+    vec2 q = (p - figure_offset) / size + 0.5;
+    // ripple while the colours flip
+    float shake = sin(phase(t, 0.68, 0.84) * PI);
+    q.x += sin(q.y * 38.0 + t * 90.0) * 0.012 * shake;
+    float inside = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0);
+    float fig = texture(figureTex, q).a * inside * step(0.33, t);
+    float value = abs(bg - fig);
+
+    // 6. ink swallows what is left             0.86 - 1.00
+    value *= 1.0 - ink(1.0 - falloff, pow(phase(t, 0.86, 0.995), 1.8));
+
+    COLOR = vec4(vec3(value), threshold < 0.18 ? cover : 1.0);
+}
+"
+
+[resource]
+resource_local_to_scene = true
+shader = SubResource("Shader_keine")
+shader_parameter/threshold = 0.332
+shader_parameter/transition_slowness = 2.0
+shader_parameter/transitionTex = ExtResource("1_keine")
+shader_parameter/figure_height = 0.92
+shader_parameter/figure_offset = Vector2(0, 0.04)
+shader_parameter/hands_point = Vector2(0.5, 0.56)
+shader_parameter/moon_radius = 0.27

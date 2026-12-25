@@ -259,13 +259,13 @@
   "KEINEMOD-SCROLL_DANCE.title": "Scroll Dance",
   "KEINEMOD-SCROLL_DANCE.artist": "Vetina",
 
-  "KEINEMOD-BRAINSTORM.description": "[gold]Create[/gold] a random {IfUpgraded:show:[gold]Upgraded[/gold] |}Attack and [gold]Block[/gold] Skill from other characters. They gain [gold]Knowledgeable[/gold].",
+  "KEINEMOD-BRAINSTORM.description": "[gold]Create[/gold] an {IfUpgraded:show:[gold]Upgraded[/gold] |}[gold]Offclass[/gold] Attack and [gold]Block[/gold] Skill. They gain [gold]Knowledgeable[/gold].",
   "KEINEMOD-BRAINSTORM.title": "Brainstorm",
   "KEINEMOD-BRAINSTORM.artist": "cuboon",
   "KEINEMOD-BRAINSTORM.extraTipTitle": "Multiplayer",
   "KEINEMOD-BRAINSTORM.extraTipDescription": "You may target another player to prioritize cards from their character. Target yourself for the original effect.",
 
-  "KEINEMOD-FOREIGN_KNOWLEDGE.description": "Choose 1 of 3 Attacks from other characters to [gold]Create[/gold]. It gains [gold]Knowledgeable[/gold].",
+  "KEINEMOD-FOREIGN_KNOWLEDGE.description": "Choose 1 of 3 [gold]Offclass[/gold] Attacks to [gold]Create[/gold]. It gains [gold]Knowledgeable[/gold].",
   "KEINEMOD-FOREIGN_KNOWLEDGE.title": "Foreign Knowledge",
   "KEINEMOD-FOREIGN_KNOWLEDGE.artist": "夜祭り",
   "KEINEMOD-FOREIGN_KNOWLEDGE.extraTipTitle": "Multiplayer",
@@ -292,7 +292,7 @@
   "KEINEMOD-EPHEMERALITY137.title": "Ephemerality 137",
   "KEINEMOD-EPHEMERALITY137.artist": "unknown",
 
-  "KEINEMOD-LEGEND_OF_GENSOKYO.description": "At the start of your turn, choose 1 of 3 Attacks or [gold]Block[/gold] Skills from other characters to [gold]Create[/gold] with [gold]Knowledgeable[/gold].",
+  "KEINEMOD-LEGEND_OF_GENSOKYO.description": "At the start of your turn, choose 1 of 3 [gold]Offclass[/gold] Attacks or [gold]Block[/gold] Skills to [gold]Create[/gold] with [gold]Knowledgeable[/gold].",
   "KEINEMOD-LEGEND_OF_GENSOKYO.title": "Legend of Gensokyo",
   "KEINEMOD-LEGEND_OF_GENSOKYO.artist": "kaze",
 
@@ -442,7 +442,7 @@
   "KEINEMOD-UNDOCUMENTED_ERA.title": "Undocumented Era",
   "KEINEMOD-UNDOCUMENTED_ERA.artist": "バルカ＝がちゃ",
 
-  "KEINEMOD-IMPROVISE.description": "Deal {Damage:diff()} damage.\n[gold]Create[/gold] a random {IfUpgraded:show:[gold]Upgraded[/gold] |}[gold]Block[/gold] Skill from other characters. It gains [gold]Knowledgeable[/gold].",
+  "KEINEMOD-IMPROVISE.description": "Deal {Damage:diff()} damage.\n[gold]Create[/gold] an {IfUpgraded:show:[gold]Upgraded[/gold] |}[gold]Offclass[/gold] [gold]Block[/gold] Skill. It gains [gold]Knowledgeable[/gold].",
   "KEINEMOD-IMPROVISE.title": "Improvise",
   "KEINEMOD-IMPROVISE.artist": "りき",
 
@@ -479,7 +479,7 @@
   "KEINEMOD-UNLIMITED_BLADE_WORKS.extraTipDescription": "Any [gold]Heavenly Swords[/gold] added for ally [red]The Immortal[/red] cost [blue]0[/blue] until played.",
   "UnlimitedBladeWorks.tlnotes": "A reference to Fate series.",
 
-  "KEINEMOD-THOUGHT_STEAL.description": "Add {Cards:diff()} {IfUpgraded:show:[gold]Upgraded[/gold] |}cards from other characters into your [gold]Hand[/gold].\nThey cost 1 less this turn and have [gold]Ethereal[/gold] and [gold]Exhaust[/gold].",
+  "KEINEMOD-THOUGHT_STEAL.description": "Add {Cards:diff()} {IfUpgraded:show:[gold]Upgraded[/gold] |}[gold]Offclass[/gold] cards into your [gold]Hand[/gold].\nThey cost 1 less this turn and have [gold]Ethereal[/gold] and [gold]Exhaust[/gold].",
   "KEINEMOD-THOUGHT_STEAL.title": "Thought Steal",
   "KEINEMOD-THOUGHT_STEAL.artist": "久蒼穹",
   "KEINEMOD-THOUGHT_STEAL.extraTipTitle": "Multiplayer",
