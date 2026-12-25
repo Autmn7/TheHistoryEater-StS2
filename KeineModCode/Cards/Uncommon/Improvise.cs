@@ -14,8 +14,8 @@ public class Improvise : KeineModCard
     {
         WithDamage(6, 1);
         WithKeywords(KeineKeywords.Knowledgeable, KeineKeywords.Create);
+        WithTip(KeineKeywords.Offclass);
         WithTip(StaticHoverTip.Block);
-        WithTip(KeineKeywords.Knowledgeable);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

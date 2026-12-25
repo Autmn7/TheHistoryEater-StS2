@@ -17,5 +17,8 @@
   "KEINEMOD-ETERNAL_FULL_MOON.title": "永恒满月",
   "KEINEMOD-CURSED_KIMONO.description": "每当你[gold]吞噬[/gold]一张牌，所有敌人失去[blue]{Damage}[/blue]点生命。",
   "KEINEMOD-CURSED_KIMONO.flavor": "传说是明历大火的起因。和服的主人无法逃离命陨的命运。",
-  "KEINEMOD-CURSED_KIMONO.title": "被诅咒的振袖"
+  "KEINEMOD-CURSED_KIMONO.title": "被诅咒的振袖",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.description": "每当你在[gold]?[/gold]房间中遭遇战斗时，回复[green]{Heal}[/green]点生命并获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.flavor": "邪龙送给小铃的礼物，作为她的百鬼夜行绘卷的使用税。",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.title": "邪龙的鱼拓"
 }

@@ -17,5 +17,8 @@
   "KEINEMOD-ETERNAL_FULL_MOON.title": "永遠の満月",
   "KEINEMOD-CURSED_KIMONO.description": "カードを[gold]記録[/gold]するたび、敵全体のHPを[blue]{Damage}[/blue]失わせる。",
   "KEINEMOD-CURSED_KIMONO.flavor": "伝説では、明暦の大火を引き起こした着物。持ち主には滅びの運命が待つ。",
-  "KEINEMOD-CURSED_KIMONO.title": "呪いの振袖"
+  "KEINEMOD-CURSED_KIMONO.title": "呪いの振袖",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.description": "[gold]?[/gold]の部屋で戦闘に遭遇するたび、HPを[green]{Heal}[/green]回復し、[blue]{Gold}[/blue][gold]ゴールド[/gold]を獲得する。",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.flavor": "小鈴が『百鬼夜行絵巻』を使った代償として、邪竜が彼女に贈った品。",
+  "KEINEMOD-EVIL_DRAGONS_GYOTAKU.title": "邪竜の魚拓"
 }

@@ -15,8 +15,9 @@ public class ForeignKnowledge : KeineModCard
 {
     public ForeignKnowledge() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer)
     {
-        WithKeyword(KeineKeywords.Create);
+        WithKeywords(KeineKeywords.Create);
         WithKeyword(CardKeyword.Exhaust, UpgradeType.Remove);
+        WithTip(KeineKeywords.Offclass);
         WithTip(KeineKeywords.Knowledgeable);
         WithTip(new TooltipSource(card => new HoverTip(new LocString("cards", Id.Entry + ".extraTipTitle"), new LocString("cards", Id.Entry + ".extraTipDescription"))));
     }

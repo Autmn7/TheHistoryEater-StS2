@@ -25,5 +25,7 @@
 
   "KEINEMOD-REINCARNATION.description": "A part of the Boss's abilities. Each Boss has its unique [gold]Reincarnation[/gold], can be viewed by a power on them during Boss fights.",
   "KEINEMOD-REINCARNATION.title": "Reincarnation",
-  "Reincarnation.tlnotes": "転世「一条戻り橋」 is the Spell Card, so use 転世 here."
+  "Reincarnation.tlnotes": "転世「一条戻り橋」 is the Spell Card, so use 転世 here.",
+  "KEINEMOD-OFFCLASS.description": "Cards of another color.",
+  "KEINEMOD-OFFCLASS.title": "Offclass"
 }

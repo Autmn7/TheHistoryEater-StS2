@@ -18,5 +18,7 @@
   "KEINEMOD-SACREDPOWER.description": "勇気の巻物 - [red]筋力[/red]\n仁愛の巻物 - [green]敏捷性[/green]\n智慧の巻物 - [blue]知識[/blue]",
   "KEINEMOD-SACREDPOWER.title": "神器の力",
   "KEINEMOD-REINCARNATION.description": "ボス能力の一部。各ボスは固有の[gold]転世[/gold]を持ち、ボス戦中にそのパワーから確認できる。",
-  "KEINEMOD-REINCARNATION.title": "転世"
+  "KEINEMOD-REINCARNATION.title": "転世",
+  "KEINEMOD-OFFCLASS.description": "自分のクラス以外のカード。",
+  "KEINEMOD-OFFCLASS.title": "オフクラス"
 }

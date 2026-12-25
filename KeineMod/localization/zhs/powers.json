@@ -66,7 +66,7 @@
   "KEINEMOD-EPHEMERALITY_POWER.smartDescription": "给予后，若所有者的[gold]即逝[/gold]层数正好为：\n[blue]1[/blue]，获得[blue]1[/blue]层[gold]虚弱[/gold]；\n[blue]3[/blue]，失去[blue]3[/blue]点[gold]力量[/gold]；\n[blue]7[/blue]，获得[blue]137[/blue]层[gold]瓦解[/gold]。",
   "KEINEMOD-EPHEMERALITY_POWER.title": "即逝",
   "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.description": "",
-  "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.smartDescription": "在你的回合开始时，从[blue]3[/blue]张其他角色的攻击牌或[gold]格挡[/gold]技能牌中选择[blue]1[/blue]张[gold]创造[/gold]，使其获得[gold]知识渊博[/gold]{Amount:choose(1):|，触发[blue]{}[/blue]次}。",
+  "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.smartDescription": "在你的回合开始时，从[blue]3[/blue]张[gold]异色[/gold]攻击牌或[gold]格挡[/gold]技能牌中选择[blue]1[/blue]张[gold]创造[/gold]，使其获得[gold]知识渊博[/gold]{Amount:choose(1):|，触发[blue]{}[/blue]次}。",
   "KEINEMOD-LEGEND_OF_GENSOKYO_POWER.title": "「幻想乡传说」",
   "KEINEMOD-GO_WITH_THE_FLOW_POWER.description": "",
   "KEINEMOD-GO_WITH_THE_FLOW_POWER.smartDescription": "你的[gold]流[/gold]可以被打出并具有[gold]消耗[/gold]。",

@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using KeineMod.KeineModCode.Scripts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Factories;
@@ -17,6 +18,7 @@ public class ThoughtSteal : KeineModCard
     {
         WithCards(5);
         WithKeywords(CardKeyword.Exhaust);
+        WithTip(KeineKeywords.Offclass);
         WithTip(new TooltipSource(card => new HoverTip(new LocString("cards", Id.Entry + ".extraTipTitle"), new LocString("cards", Id.Entry + ".extraTipDescription"))));
     }
 
