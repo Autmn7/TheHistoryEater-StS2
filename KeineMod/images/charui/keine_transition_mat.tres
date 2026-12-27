@@ -1,98 +1,212 @@
-[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="keine_transition.png" id="1_keine"]
-
-[sub_resource type="Shader" id="Shader_keine"]
+[sub_resource type="Shader" id="Shader_keine_moon"]
 code = "shader_type canvas_item;
 
-// 0 = scene fully visible, 1 = solid black (same contract as the vanilla materials)
+// Keine transition, two moves:
+//   1. a full moon rises from the bottom edge
+//   2. a giant brush stroke of black ink fills the screen, top right to bottom left
+// The game drives threshold from 0 to 1.
+
 uniform float threshold : hint_range(0,1);
-// >= 2.0 stretches internal phase progression to at least 100% slower per threshold step
-uniform float transition_slowness : hint_range(1.0, 8.0) = 2.0;
-uniform sampler2D transitionTex : repeat_disable;
 
-// Your silhouette art: a PNG with a transparent background. Only the alpha is used.
-uniform sampler2D figureTex : hint_default_transparent, filter_linear, repeat_disable;
-uniform float figure_height : hint_range(0.2, 1.5) = 0.92;   // fraction of screen height
-uniform vec2 figure_offset = vec2(0.0, 0.04);                // in screen heights, +y is down
-uniform vec2 hands_point = vec2(0.5, 0.56);                  // screen UV where the hands meet
-uniform float moon_radius : hint_range(0.05, 0.5) = 0.27;    // in screen heights
+uniform float moon_radius = 0.33;                   // in screen heights
+uniform float moon_stop = -0.01;                    // where it stops: 0 = middle, negative = higher
+uniform vec4 moon_color : source_color = vec4(1.0, 0.96, 0.83, 1.0);
+uniform vec4 glow_color : source_color = vec4(0.46, 0.93, 0.70, 1.0);
+uniform vec4 night_color : source_color = vec4(0.025, 0.045, 0.13, 1.0);
+uniform float night_strength : hint_range(0,1) = 0.8;
+// the sky lights up just before the stroke, so the black edge shows. 0 = stay dark
+uniform float moonlit_strength : hint_range(0,1) = 1.0;
+uniform vec4 moonlit_color : source_color = vec4(0.27, 0.50, 0.53, 1.0);
+uniform float bristle_length = 1.0;                 // higher = longer streaks at the ink edge
+uniform float splatter = 1.0;                       // stray drops of ink. 0 = none
 
-float scaled_threshold() {
-    // At 2.0, threshold 0.0..1.0 maps to 0.0..0.5 (100% slower progression per step)
-    return clamp(threshold / max(transition_slowness, 1.0), 0.0, 1.0);
+// Whole-number hash: gives the same answer on every GPU
+float hash(vec2 p) {
+    uvec2 q = uvec2(ivec2(floor(p + 0.5)));
+    uint h = (q.x * 1597334673u) ^ (q.y * 3812015801u);
+    h *= 1597334673u;
+    h ^= h >> 16u;
+    return float(h >> 8u) * (1.0 / 16777216.0);
+}
+
+float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = p - i;
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+        v += a * noise(p);
+        p = p * 2.03 + vec2(1.7, 9.2);
+        a *= 0.5;
+    }
+    return v;
 }
 
 float phase(float t, float a, float b) {
     return clamp((t - a) / (b - a), 0.0, 1.0);
 }
 
-float disc(vec2 p, vec2 c, float r) {
-    float d = length(p - c) - r;
-    float aa = max(fwidth(d), 0.0001);
-    return 1.0 - smoothstep(-aa, aa, d);
+// drifting motes of moonlight
+float motes(vec2 p, float scale, float speed, float seed, float amount, float clock) {
+    vec2 g = p * scale;
+    g.y += clock * speed;
+    g.x += sin(g.y * 0.8 + seed) * 0.3;
+    vec2 id = floor(g);
+    float r = hash(id + seed * 17.0);
+    if (r > amount) {
+        return 0.0;
+    }
+    vec2 c = vec2(hash(id + seed * 17.0 + 11.0), hash(id + seed * 17.0 + 27.0)) * 0.5 - 0.25;
+    float size = 0.04 + 0.08 * hash(id + seed * 17.0 + 5.0);
+    float m = length(fract(g) - 0.5 - c);
+    return (1.0 - smoothstep(0.0, size, m)) * (0.65 + 0.35 * sin(clock * 9.0 + r * 90.0));
 }
 
-float ink(float falloff, float amount) {
-    return step(falloff, mix(-0.1, 1.1, amount));
+// draw colour c with strength a on top of what is already there
+vec4 over(vec4 below, vec3 c, float a) {
+    float out_a = a + below.a * (1.0 - a);
+    vec3 out_c = (c * a + below.rgb * below.a * (1.0 - a)) / max(out_a, 0.0001);
+    return vec4(out_c, out_a);
+}
+
+// drops of ink flung just ahead of the brush
+float drops(vec2 p, vec2 along, vec2 across, float lead, float width, float amount, float aa) {
+    float found = 0.0;
+    vec2 base = floor(p * 16.0);
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            vec2 id = base + vec2(float(x), float(y));
+            if (hash(id + 101.0) > 0.07 * amount) {
+                continue;
+            }
+            vec2 c = (id + vec2(hash(id + 31.0), hash(id + 67.0))) / 16.0;
+            float cq = dot(c, across);
+            if (dot(c, along) > lead - 0.90 * cq * cq + 0.14 || abs(cq) > width + 0.12) {
+                continue;
+            }
+            float big = hash(id + 13.0);
+            float radius = 0.002 + 0.009 * big * big * big;
+            vec2 off = p - c;
+            float d = length(vec2(dot(off, along) * 0.7, dot(off, across)));
+            found = max(found, 1.0 - smoothstep(radius - aa, radius + aa, d));
+        }
+    }
+    return found;
 }
 
 void fragment() {
+    float t = threshold;
+    float clock = t * 1.8;
     float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
     vec2 p = (SCREEN_UV - 0.5) * vec2(aspect, 1.0);
-    float falloff = 1.0 - texture(transitionTex, UV).r;
-    float t = scaled_threshold();
+    float pixel = SCREEN_PIXEL_SIZE.y;
+    float appear = smoothstep(0.0, 0.05, t);
 
-    // 1. ink closes over the screen            0.00 - 0.18
-    float cover = ink(falloff, phase(t, 0.0, 0.18));
+    // move 1: the moon climbs from below the screen and settles
+    float rise = 1.0 - pow(1.0 - phase(t, 0.0, 0.48), 2.0);
+    vec2 centre = vec2(0.0, mix(0.5 + moon_radius + 0.04, moon_stop, rise));
+    float dist = length(p - centre);
+    float disc = 1.0 - smoothstep(moon_radius - pixel, moon_radius + pixel, dist);
 
-    // 2. moon waxes from crescent to full      0.18 - 0.32
-    float wax = smoothstep(0.0, 1.0, phase(t, 0.18, 0.32));
-    // 3. full moon swells to fill the screen   0.33 - 0.43
-    float swell = pow(phase(t, 0.33, 0.43), 2.2);
-    float full_r = length(vec2(aspect, 1.0)) * 0.5 + 0.02;
-    float r = mix(moon_radius, full_r, swell);
-    float shadow = disc(p, vec2(-wax * r * 2.08, 0.0), r * 1.02);
-    float light = disc(p, vec2(0.0), r) * (1.0 - shadow * (1.0 - step(1.0, wax)));
-    light *= step(0.18, t);
+    // night falls over the select screen, then the moonlight swells
+    float flare = smoothstep(0.44, 0.58, t) * moonlit_strength;
+    float near_moon = 0.62 + 0.38 * exp(-max(dist - moon_radius, 0.0) / 0.5);
+    vec4 col = vec4(mix(night_color.rgb, moonlit_color.rgb, flare * near_moon),
+                    mix(night_strength, 0.95, flare) * smoothstep(0.02, 0.36, t));
 
-    // 5. black bloom from the clasped hands    0.68 - 0.80
-    float bloom = pow(phase(t, 0.68, 0.80), 1.6);
-    vec2 hands = (hands_point - 0.5) * vec2(aspect, 1.0);
-    float reach = length(abs(hands) + vec2(aspect, 1.0) * 0.5) + 0.02;
-    float night = disc(p, hands, bloom * reach) * step(0.68, t);
-    float bg = light * (1.0 - night);
+    // halo, with one soft beat just before she moves
+    float out_d = max(dist - moon_radius, 0.0);
+    float beat = 1.0 + 0.45 * exp(-pow((t - 0.46) / 0.04, 2.0));
+    float halo = (0.62 * exp(-out_d / 0.040) + 0.30 * exp(-out_d / 0.22)) * beat * appear;
+    halo *= 0.9 + 0.2 * noise((p - centre) * 7.0 + vec2(0.0, clock * 1.3));
+    col = over(col, mix(glow_color.rgb, moon_color.rgb, exp(-out_d / 0.03)), clamp(halo, 0.0, 1.0));
 
-    // thin echo ring running ahead of the bloom
-    float ring_r = bloom * reach * 1.18 + 0.01;
-    float ring = disc(p, hands, ring_r + 0.012) - disc(p, hands, ring_r);
-    bg = mix(bg, 1.0 - bg, ring * step(0.68, t) * (1.0 - step(0.80, t)));
+    // the moon
+    vec2 m = (p - centre) / moon_radius;
+    float sea = smoothstep(0.42, 0.66, fbm(m * 2.1 + vec2(7.0, 3.0)));
+    float grain = fbm(m * 8.0 + vec2(2.0, 11.0));
+    vec3 face = moon_color.rgb * mix(vec3(1.0), vec3(0.80, 0.83, 0.85), sea);
+    face *= 0.94 + 0.12 * grain;
+    float limb = pow(clamp(length(m), 0.0, 1.0), 6.0);
+    face = mix(face, mix(moon_color.rgb, glow_color.rgb, 0.5), limb * 0.65);
+    col = over(col, face, disc);
 
-    // 4. figures: black inside the moon, white outside it
-    vec2 tex_size = vec2(textureSize(figureTex, 0));
-    vec2 size = vec2(figure_height * tex_size.x / tex_size.y, figure_height);
-    vec2 q = (p - figure_offset) / size + 0.5;
-    // ripple while the colours flip
-    float shake = sin(phase(t, 0.68, 0.84) * PI);
-    q.x += sin(q.y * 38.0 + t * 90.0) * 0.012 * shake;
-    float inside = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0);
-    float fig = texture(figureTex, q).a * inside * step(0.33, t);
-    float value = abs(bg - fig);
+    // motes rising through the night
+    float amount = smoothstep(0.08, 0.32, t) * (1.0 - smoothstep(0.66, 0.86, t));
+    if (amount > 0.0) {
+        float s = motes(p, 9.0, 1.6, 1.0, 0.22 * amount, clock)
+                + motes(p, 17.0, 2.6, 2.0, 0.16 * amount, clock);
+        col = over(col, mix(glow_color.rgb, vec3(1.0), 0.45), clamp(s, 0.0, 1.0) * (1.0 - disc));
+    }
 
-    // 6. ink swallows what is left             0.86 - 1.00
-    value *= 1.0 - ink(1.0 - falloff, pow(phase(t, 0.86, 0.995), 1.8));
+    // move 2: the brush stroke
+    float go = phase(t, 0.50, 0.965);
+    if (go > 0.0) {
+        // s runs along the stroke, from top right to bottom left. q runs across it
+        vec2 along = normalize(vec2(-aspect, 1.0));
+        vec2 across = vec2(along.y, -along.x);
+        float half_diag = 0.5 * length(vec2(aspect, 1.0));
+        float s = dot(p, along);
+        float q = dot(p, across);
+        // the stroke bends a little, and its bristles wander
+        float bend = 0.10 - 0.16 * (s / half_diag) * (s / half_diag);
+        float qw = q - bend + (noise(vec2(s * 1.7, 4.0)) - 0.5) * 0.06;
 
-    COLOR = vec4(vec3(value), threshold < 0.18 ? cover : 1.0);
+        // the tip: a round head, then bundles of bristles, then single hairs
+        float lead = mix(-half_diag - 0.60, half_diag + 0.86, mix(go, go * go * (3.0 - 2.0 * go), 0.5));
+        float bundles = (noise(vec2(qw * 4.0, 1.0)) - 0.5) * 0.24
+                      + (noise(vec2(qw * 15.0, 7.0)) - 0.5) * 0.09;
+        float h1 = noise(vec2(qw * 48.0, 13.0));
+        float h2 = noise(vec2(qw * 115.0, 21.0));
+        float hairs = h1 * h1 * 0.09 + h2 * h2 * h2 * 0.11;
+        // the two sides. Once the tip is past the middle the brush presses wider, from the top right
+        float press = smoothstep(0.0, 1.0, (go - 0.57 - 0.10 * s / half_diag) / 0.34);
+        float front = lead - mix(1.0, 0.35, press) * qw * qw
+                    + (bundles + hairs) * bristle_length - s;           // above 0 behind the tip
+        float width = mix(0.42, 1.36, press)
+                    + (noise(vec2(s * 3.0, qw > 0.0 ? 2.0 : 8.0)) - 0.5) * 0.09;
+        float side = width + 0.08 * bristle_length - abs(qw);    // above 0 inside the outermost hair
+
+        // dry brush: near the tip and the sides the ink breaks into long thin lines
+        float dry = 0.34 * noise(vec2(qw * 13.0, s * 0.8 + 1.0))
+                  + 0.40 * noise(vec2(qw * 37.0, s * 1.5 + 3.0))
+                  + 0.26 * noise(vec2(qw * 101.0, s * 3.0 + 9.0));
+        dry = clamp((dry - 0.5) * 2.0 + 0.5, 0.0, 1.0);
+        float depth = min(front, side);
+        float loaded = clamp(min(front / 0.58, side / 0.32) / bristle_length, 0.0, 1.0);   // how much ink reaches here
+        float v = dry - mix(0.74, -0.16, loaded);
+        float soft = clamp(fwidth(v) * 0.7, 0.001, 0.15);
+        float edge = clamp(fwidth(depth) * 0.7, pixel * 0.5, 0.02);
+        float ink = smoothstep(-soft, soft, v) * smoothstep(-edge, edge, depth);
+        ink = max(ink, drops(p, along, across, lead, width, splatter, pixel));
+        col = over(col, vec3(0.0), ink);
+    }
+
+    // always finish on solid black, whatever the shape of the picture
+    col = over(col, vec3(0.0), smoothstep(0.975, 0.998, t));
+    COLOR = col;
 }
 "
 
 [resource]
 resource_local_to_scene = true
-shader = SubResource("Shader_keine")
-shader_parameter/threshold = 0.332
-shader_parameter/transition_slowness = 2.0
-shader_parameter/transitionTex = ExtResource("1_keine")
-shader_parameter/figure_height = 0.92
-shader_parameter/figure_offset = Vector2(0, 0.04)
-shader_parameter/hands_point = Vector2(0.5, 0.56)
-shader_parameter/moon_radius = 0.27
+shader = SubResource("Shader_keine_moon")
+shader_parameter/threshold = 0.0
+shader_parameter/moon_radius = 0.33
+shader_parameter/moon_stop = -0.01
+shader_parameter/moon_color = Color(1, 0.96, 0.83, 1)
+shader_parameter/glow_color = Color(0.46, 0.93, 0.7, 1)
+shader_parameter/night_color = Color(0.025, 0.045, 0.13, 1)
+shader_parameter/night_strength = 0.8
+shader_parameter/moonlit_strength = 1.0
+shader_parameter/moonlit_color = Color(0.27, 0.5, 0.53, 1)
+shader_parameter/bristle_length = 1.0
+shader_parameter/splatter = 1.0

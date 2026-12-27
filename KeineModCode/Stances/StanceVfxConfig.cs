@@ -19,8 +19,6 @@ public record StanceVfxConfig(string? AuraScenePath = null, Color? BodyTint = nu
     [CompilerGenerated]
     public void Deconstruct(out string? AuraScenePath, out Color? BodyTint, out string? EnterSfxPath, out Color? ScreenFlashColor, out ShakeStrength ScreenShakeStrength, out string? AmbienceLoopPath)
     {
-        //IL_002c: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0032: Expected I4, but got Unknown
         AuraScenePath = this.AuraScenePath;
         BodyTint = this.BodyTint;
         EnterSfxPath = this.EnterSfxPath;
