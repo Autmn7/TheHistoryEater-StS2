@@ -48,19 +48,6 @@ public class KeineModel : CustomSingletonModel
         await mutable.OnEnterStance(choiceContext, player, source);
         var instance = NCombatRoom.Instance;
         var creatureNode = instance != null ? instance.GetCreatureNode(player.Creature) : null;
-        // WatcherNCreatureVisuals visuals = ((creatureNode != null) ? creatureNode.Visuals : null) as WatcherNCreatureVisuals;
-        // WatcherNCreatureVisuals watcherNCreatureVisuals = visuals;
-        // if (watcherNCreatureVisuals != null)
-        // {
-        // 	if (1 == 0)
-        // 	{
-        // 	}
-        // 	string eyeStance = ((mutable is WrathStance) ? "wrath" : ((mutable is CalmStance) ? "calm" : ((!(mutable is DivinityStance)) ? "RESET" : "divinity")));
-        // 	if (1 == 0)
-        // 	{
-        // 	}
-        // 	watcherNCreatureVisuals.SetEyeStance(eyeStance);
-        // }
         await KeineHooks.OnStanceChange(choiceContext, player, current, ActiveStance[player]);
     }
 
@@ -69,8 +56,7 @@ public class KeineModel : CustomSingletonModel
         var val = CombatManager.Instance.DebugOnlyGetState();
         if (val == null) return Task.CompletedTask;
         foreach (var player in val.Players)
-            if (player.Character is Character.KeineMod)
-                ActiveStance[player] = KeineModelDb.KeineStance<HumanForm>();
+            ActiveStance[player] = KeineModelDb.KeineStance<HumanForm>();
         return Task.CompletedTask;
     }
 

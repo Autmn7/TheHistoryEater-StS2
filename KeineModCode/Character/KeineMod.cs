@@ -30,6 +30,7 @@ public class KeineMod : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override Color DreadNameColor => Color;
+    public override Color DialogueColor => new("#006464");
     public override Color EnergyLabelOutlineColor => new("#004040");
     public override Color MapDrawingColor => Color;
     public override CharacterGender Gender => CharacterGender.Feminine;

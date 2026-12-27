@@ -17,23 +17,6 @@ public abstract class KeineStanceModel : AbstractModel
 
     private LocString Description => new("powers", "Watcher".ToUpperInvariant() + "-" + ((AbstractModel)this).Id.Entry + ".description");
 
-    // private string PackedIconPath => (StringExtensions.RemovePrefix(((AbstractModel)this).Id.Entry).ToLowerInvariant() + ".png").PowerImagePath();
-    //
-    // private Texture2D Icon => ResourceLoader.Load<Texture2D>(PackedIconPath, (string)null, (CacheMode)1);
-
-    // public HoverTip DumbHoverTip
-    // {
-    // 	get
-    // 	{
-    // 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-    // 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-    // 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-    // 		LocString description = Description;
-    // 		AddDumbVariablesToDescription(description);
-    // 		return new HoverTip(Title, description.GetFormattedText(), Icon);
-    // 	}
-    // }
-
     protected abstract StanceVfxConfig VfxConfig { get; }
 
     public IEnumerable<string> AssetPaths => VfxConfig.AssetPaths;
@@ -43,13 +26,6 @@ public abstract class KeineStanceModel : AbstractModel
         var keineStanceModel = (KeineStanceModel)(object)((AbstractModel)this).MutableClone();
         keineStanceModel._player = player;
         return keineStanceModel;
-    }
-
-    private void AddDumbVariablesToDescription(LocString description)
-    {
-        // description.Add("singleStarIcon", "[img]res://images/packed/sprite_fonts/star_icon.png[/img]");
-        // CardPoolModel val = (CardPoolModel)(object)(((AbstractModel)this).IsMutable ? ((WatcherCardPool)(object)Owner.Character.CardPool) : ModelDb.CardPool<WatcherCardPool>());
-        // description.Add("energyPrefix", EnergyIconHelper.GetPrefix((AbstractModel)(object)val));
     }
 
     public virtual async Task OnEnterStance(PlayerChoiceContext choiceContext, Player owner, CardModel? source)

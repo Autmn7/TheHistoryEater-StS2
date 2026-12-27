@@ -154,12 +154,6 @@ public class StanceVfxController(StanceVfxConfig cfg)
 
     private void ApplyBodyTint(Creature owner)
     {
-        //IL_004b: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0050: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0083: Unknown result type (might be due to invalid IL or missing references)
-        //IL_005f: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0064: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0066: Unknown result type (might be due to invalid IL or missing references)
         if (!cfg.BodyTint.HasValue) return;
         var instance = NCombatRoom.Instance;
         object obj;
