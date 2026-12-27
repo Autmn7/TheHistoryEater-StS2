@@ -267,7 +267,7 @@ public partial class MainFile : Node
     [HarmonyPatch(typeof(NTransition), "FadeOut", typeof(float), typeof(string), typeof(CancellationToken?))]
     internal static class MokouTransitionSpeedPatch
     {
-        private const float Seconds = 1.5f; // total length; raise it to go slower
+        private const float Seconds = 1.3f; // total length; raise it to go slower
 
         // __1 is FadeOut's second argument: the path of the transition material
         private static void Prefix(ref float time, string? __1)

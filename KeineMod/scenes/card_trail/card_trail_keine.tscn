@@ -1,12 +1,14 @@
-[gd_scene load_steps=15 format=3 uid="uid://brh5aw8cqk1c5"]
+[gd_scene load_steps=17 format=3 uid="uid://brh5aw8cqk1c5"]
 
 [ext_resource type="Script" uid="uid://b4jb14bl5b0y7" path="res://KeineModCode/Scripts/KeineCardTrailVfx.cs" id="1_bnsb1"]
 [ext_resource type="Texture2D" uid="uid://cbxpdle0c46fk" path="res://KeineMod/scenes/card_trail/trail.png" id="1_e7jwb"]
 [ext_resource type="Texture2D" uid="uid://brw5vjkrixs2n" path="res://KeineMod/scenes/card_trail/trail2.png" id="3_h6nov"]
 [ext_resource type="Script" uid="uid://d7hl1ju12006" path="res://KeineModCode/Scripts/KeineCardTrail.cs" id="4_7jcvh"]
-[ext_resource type="Texture2D" uid="uid://c7qt5tktuh7kf" path="res://KeineMod/scenes/card_trail/brush_particle_2.png" id="4_a6nh4"]
 [ext_resource type="Texture2D" uid="uid://dn1tju28vdjfb" path="res://KeineMod/scenes/card_trail/small_card_silhouette.png" id="6_2t70h"]
+[ext_resource type="Texture2D" uid="uid://bgx2d8noav3np" path="res://KeineMod/scenes/card_trail/sword.png" id="6_ajapl"]
 [ext_resource type="Texture2D" uid="uid://bagrxqemkko32" path="res://KeineMod/scenes/card_trail/sparkle.png" id="7_65yqt"]
+[ext_resource type="Texture2D" uid="uid://c8erv0mj7a7xf" path="res://KeineMod/scenes/card_trail/orb.png" id="7_68l2m"]
+[ext_resource type="Texture2D" uid="uid://rjqjih0emc7y" path="res://KeineMod/scenes/card_trail/mirror.png" id="8_r7brt"]
 [ext_resource type="Material" uid="uid://c4ycqv0gdxvmr" path="res://KeineMod/scenes/card_trail/canvas_item_material_additive_shared.tres" id="shared_additive_mat"]
 
 [sub_resource type="Curve" id="Curve_0ojw2"]
@@ -27,12 +29,12 @@ colors = PackedColorArray(0, 0, 0, 0, 0.25, 0.25, 0.25, 0.305882, 1, 1, 1, 1)
 
 [sub_resource type="Gradient" id="Gradient_miu0s"]
 offsets = PackedFloat32Array(0, 0.554377, 0.806366, 1)
-colors = PackedColorArray(0, 0.19607843, 0.654902, 1, 0, 0.19607843, 0.654902, 0.78431374, 2.9841065e-06, 0.40292674, 0.60189605, 0.48235294, 0.639216, 0, 0, 0)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.78431374, 1, 1, 1, 0.48235294, 0.639216, 0, 0, 0)
 
 [sub_resource type="Gradient" id="Gradient_ytddg"]
 colors = PackedColorArray(1, 0.976442, 0.851033, 1, 0.877928, 0.851622, 3.85046e-07, 0)
 
-[node name="CardTrailIronclad" type="Node2D"]
+[node name="CardTrailKeine" type="Node2D"]
 show_behind_parent = true
 script = ExtResource("1_bnsb1")
 
@@ -63,10 +65,10 @@ script = ExtResource("4_7jcvh")
 
 [node name="Sprites" type="Node2D" parent="."]
 
-[node name="BigSparks" type="CPUParticles2D" parent="Sprites"]
+[node name="Sword" type="CPUParticles2D" parent="Sprites"]
 material = ExtResource("shared_additive_mat")
-amount = 64
-texture = ExtResource("4_a6nh4")
+amount = 32
+texture = ExtResource("6_ajapl")
 lifetime = 2.0
 randomness = 0.5
 lifetime_randomness = 1.0
@@ -83,8 +85,59 @@ damping_min = 1.0
 damping_max = 5.0
 angle_min = -180.0
 angle_max = 180.0
-scale_amount_min = 0.2
-scale_amount_max = 0.8
+scale_amount_min = 0.5
+scale_amount_max = 0.7
+color = Color(0.09019608, 0.2901961, 1, 1)
+color_ramp = SubResource("Gradient_miu0s")
+
+[node name="Orb" type="CPUParticles2D" parent="Sprites"]
+material = ExtResource("shared_additive_mat")
+amount = 32
+texture = ExtResource("7_68l2m")
+lifetime = 2.0
+randomness = 0.5
+lifetime_randomness = 1.0
+fract_delta = false
+emission_shape = 3
+emission_rect_extents = Vector2(24, 24)
+direction = Vector2(5, -5)
+gravity = Vector2(0, 0)
+initial_velocity_min = 16.0
+initial_velocity_max = 32.0
+angular_velocity_min = -32.0
+angular_velocity_max = 32.0
+damping_min = 1.0
+damping_max = 5.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.4
+scale_amount_max = 0.6
+color = Color(0, 0.78431374, 0.1764706, 1)
+color_ramp = SubResource("Gradient_miu0s")
+
+[node name="Mirror" type="CPUParticles2D" parent="Sprites"]
+material = ExtResource("shared_additive_mat")
+amount = 32
+texture = ExtResource("8_r7brt")
+lifetime = 2.0
+randomness = 0.5
+lifetime_randomness = 1.0
+fract_delta = false
+emission_shape = 3
+emission_rect_extents = Vector2(24, 24)
+direction = Vector2(5, -5)
+gravity = Vector2(0, 0)
+initial_velocity_min = 16.0
+initial_velocity_max = 32.0
+angular_velocity_min = -32.0
+angular_velocity_max = 32.0
+damping_min = 1.0
+damping_max = 5.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.4
+scale_amount_max = 0.6
+color = Color(0.8566424, 0.5923251, 7.70092e-07, 1)
 color_ramp = SubResource("Gradient_miu0s")
 
 [node name="LittleSparks" type="CPUParticles2D" parent="Sprites"]
