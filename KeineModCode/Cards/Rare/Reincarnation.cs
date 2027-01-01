@@ -80,7 +80,19 @@ public class Reincarnation : KeineModCard
             var intValue = DynamicVars["Increment"].IntValue;
             BuffOnFatal(intValue);
             if (DeckVersion is Reincarnation deckVersion1) deckVersion1.BuffOnFatal(intValue);
-            if (Owner.RunState.CurrentRoom is { RoomType: RoomType.Boss })
+            var isTouhouAncient = false;
+            if (Owner.RunState.CurrentRoom is CombatRoom combatRoom)
+            {
+                for (var type = combatRoom.Encounter.GetType(); type != null; type = type.BaseType)
+                {
+                    if (type.Name == "TouhouAncientEncounter")
+                    {
+                        isTouhouAncient = true;
+                        break;
+                    }
+                }
+            }
+            if (Owner.RunState.CurrentRoom is { } room && (room.RoomType == RoomType.Boss || isTouhouAncient))
             {
                 // Track on the current card copy in play
                 RecordBossSlay(cardPlay.Target.Monster);

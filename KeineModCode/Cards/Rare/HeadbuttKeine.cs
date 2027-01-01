@@ -26,7 +26,7 @@ public class HeadbuttKeine : KeineModCard
         if (creatureNode != null)
         {
             var child = NLargeMagicMissileVfx.Create(creatureNode.GetBottomOfHitbox(), new Color("50b598"));
-            NCombatRoom.Instance.CombatVfxContainer.AddChildSafely((Node)child);
+            NCombatRoom.Instance.CombatVfxContainer.AddChildSafely(child);
             await Cmd.Wait(child.WaitTime);
         }
 

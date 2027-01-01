@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 
 namespace KeineMod.KeineModCode.Stances;
 
-public sealed class HakutakuForm : KeineStanceModel
+public class HakutakuForm : KeineStanceModel
 {
     public override bool ShouldReceiveCombatHooks => true;
 

@@ -63,6 +63,11 @@ public static class StringExtensions
         return Path.Join(MainFile.ResPath, "images", "events", path);
     }
 
+    public static string BadgeImagePath(this string path)
+    {
+        return Path.Join(MainFile.ResPath, "images", "badges", path);
+    }
+
     public static string CharacterUiPath(this string path)
     {
         return Path.Join(MainFile.ResPath, "images", "charui", path);
