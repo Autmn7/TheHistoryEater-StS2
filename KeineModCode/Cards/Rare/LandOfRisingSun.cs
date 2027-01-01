@@ -29,7 +29,7 @@ public class LandOfRisingSun : KeineModCard
             if (child != null)
             {
                 var instance = NCombatRoom.Instance;
-                instance?.CombatVfxContainer.AddChildSafely((Node)child);
+                instance?.CombatVfxContainer.AddChildSafely(child);
                 await Cmd.Wait(NGrandFinaleVfx.totalAnticipationDuration);
             }
 

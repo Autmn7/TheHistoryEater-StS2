@@ -2,6 +2,7 @@ using System.Reflection;
 using Godot;
 using Godot.Bridge;
 using HarmonyLib;
+using KeineMod.KeineModCode.Badges;
 using KeineMod.KeineModCode.Cards;
 using KeineMod.KeineModCode.Cards.Rare;
 using KeineMod.KeineModCode.Commands;
@@ -38,6 +39,7 @@ public partial class MainFile : Node
 
     public static void Initialize()
     {
+        SenseiImMokouBadge.RegisterSave();
         var assembly = Assembly.GetExecutingAssembly();
         ScriptManagerBridge.LookupScriptsInAssembly(assembly);
         Log.Info("[KeineMod] Init called");

@@ -30,9 +30,15 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace KeineMod.KeineModCode.Events;
 
-public sealed class ForbiddenScrollery : CustomEventModel
+public class ForbiddenScrollery : CustomEventModel
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("KeineOffclassChoiceCount", 7), new("AkyuuOffclassChoiceCount", 9), new("OffclassChoiceCount", 5), new StringVar("KeineCard", ModelDb.Card<Reincarnation>().Title), new StringVar("AkyuuCard", ModelDb.GetById<CardModel>(new ModelId("CARD", "AKYUUMOD-NIGHT_PARADE_PICTURE_SCROLL")).Title)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new("KeineOffclassChoiceCount", 7),
+        new("AkyuuOffclassChoiceCount", 9),
+        new("OffclassChoiceCount", 5),
+        new StringVar("KeineCard", ModelDb.Card<Reincarnation>().Title),
+        new StringVar("AkyuuCard", ModelDb.GetByIdOrNull<CardModel>(new ModelId("CARD", "AKYUUMOD-NIGHT_PARADE_PICTURE_SCROLL"))?.Title ?? "Night Parade Picture Scroll")
+    ];
 
     public override bool IsShared => true;
 
@@ -172,7 +178,7 @@ public sealed class ForbiddenScrollery : CustomEventModel
     }
 }
 
-public sealed class ForbiddenScrolleryBossEncounter : CustomEncounterModel
+public class ForbiddenScrolleryBossEncounter : CustomEncounterModel
 {
     private EncounterModel? _bossEncounter;
 

@@ -1,4 +1,7 @@
 ﻿using KeineMod.KeineModCode.Powers.Reincarnation;
+using KeineMod.KeineModCode.Powers.Reincarnation.BaseGame;
+using KeineMod.KeineModCode.Powers.Reincarnation.GensokyoSpire;
+using KeineMod.KeineModCode.Powers.Reincarnation.TouhouAncients;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -72,14 +75,14 @@ public static class ReincarnationPowerCmd
             "TEST_SUBJECT_Phase3" =>
                 PowerCmd.Apply<GloryTestSubjectThreePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
-            // ==================== ACT 1: Gensokyo ====================
+            // ==================== ACT 1: Gensokyo Spire ====================
             "GENSOKYOSPIRE-ALICE" =>
                 PowerCmd.Apply<GensokyoActOneAlicePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
             "GENSOKYOSPIRE-MEDICINE" =>
                 PowerCmd.Apply<GensokyoActOneMedicinePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
-            // ==================== ACT 2: Gensokyo ====================
+            // ==================== ACT 2: Gensokyo Spire ====================
             "GENSOKYOSPIRE-ARIYA" =>
                 PowerCmd.Apply<GensokyoActTwoAriyaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
@@ -89,7 +92,7 @@ public static class ReincarnationPowerCmd
             "GENSOKYOSPIRE-MEGUMU" =>
                 PowerCmd.Apply<GensokyoActTwoMegumuPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
-            // ==================== ACT 3: Gensokyo ====================
+            // ==================== ACT 3: Gensokyo Spire ====================
             "GENSOKYOSPIRE-RIN" =>
                 PowerCmd.Apply<GensokyoActThreeRinPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
@@ -101,6 +104,43 @@ public static class ReincarnationPowerCmd
 
             "GENSOKYOSPIRE-KOISHI" =>
                 PowerCmd.Apply<GensokyoActFourKoishiPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+            
+            // ==================== Touhou Ancients ====================
+            "TOUHOUANCIENTS-HAKUREI_REIMU_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsReimuPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-HINANAWI_TENSHI_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsTenshiPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-HOURAISAN_KAGUYA_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsKaguyaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-INABA_TEWI_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsTewiPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-JUNKO_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsJunkoPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-KIJIN_SEIJA_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsSeijaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-KIRISAME_MARISA_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsMarisaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsMedicinePower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-TOUTETSU_YUUMA_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsYuumaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-WATARI_NINA_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsNinaPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-YORIGAMI_SHION_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsShionPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
+
+            "TOUHOUANCIENTS-YORIGAMI_JOON_MONSTER" =>
+                PowerCmd.Apply<TouhouAncientsJoonPower>(new ThrowingPlayerChoiceContext(), monster.Creature, 1, null, null),
 
             // Default fallback if an unexpected monster ID is encountered
             _ => Task.CompletedTask

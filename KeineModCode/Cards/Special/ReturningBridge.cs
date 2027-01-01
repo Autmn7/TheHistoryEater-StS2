@@ -4,7 +4,10 @@ using Godot;
 using KeineMod.KeineModCode.Commands;
 using KeineMod.KeineModCode.Extensions;
 using KeineMod.KeineModCode.Powers;
-using KeineMod.KeineModCode.Powers.Reincarnation;
+using KeineMod.KeineModCode.Powers.Reincarnation.BaseGame;
+using KeineMod.KeineModCode.Powers.Reincarnation.GensokyoSpire;
+using KeineMod.KeineModCode.Powers.Reincarnation.TouhouAncients;
+using KeineMod.KeineModCode.UIs;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -24,6 +27,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KeineMod.KeineModCode.Cards.Special;
@@ -92,6 +96,18 @@ public class ReturningBridge : KeineModCard
                 "GENSOKYOSPIRE-SATORI" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActThreeSatoriPower>(),
                 "GENSOKYOSPIRE-UTSUHO" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActThreeUtsuhoPower>(),
                 "GENSOKYOSPIRE-KOISHI" => HoverTipFactory.FromPowerWithPowerHoverTips<GensokyoActFourKoishiPower>(),
+                "TOUHOUANCIENTS-HAKUREI_REIMU_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsReimuPower>(),
+                "TOUHOUANCIENTS-HINANAWI_TENSHI_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsTenshiPower>(),
+                "TOUHOUANCIENTS-HOURAISAN_KAGUYA_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsKaguyaPower>(),
+                "TOUHOUANCIENTS-INABA_TEWI_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsTewiPower>(),
+                "TOUHOUANCIENTS-JUNKO_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsJunkoPower>(),
+                "TOUHOUANCIENTS-KIJIN_SEIJA_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsSeijaPower>(),
+                "TOUHOUANCIENTS-KIRISAME_MARISA_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsMarisaPower>(),
+                "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsMedicinePower>(),
+                "TOUHOUANCIENTS-TOUTETSU_YUUMA_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsYuumaPower>(),
+                "TOUHOUANCIENTS-WATARI_NINA_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsNinaPower>(),
+                "TOUHOUANCIENTS-YORIGAMI_SHION_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsShionPower>(),
+                "TOUHOUANCIENTS-YORIGAMI_JOON_MONSTER" => HoverTipFactory.FromPowerWithPowerHoverTips<TouhouAncientsJoonPower>(),
                 _ => null
             };
 
@@ -113,6 +129,7 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 1: OVERGROWTH
                 // ============================================================
+
                 case "CEREMONIAL_BEAST":
                     // RE: Ceremonial Beast [Divine Cry]
                     // Effect: Take an extra turn after this one where you can only play 1 card, Block in retained in these turns.
@@ -145,6 +162,7 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 1: UNDERDOCKS
                 // ============================================================
+
                 case "WATERFALL_GIANT":
                     // RE: Waterfall Giant [Healing Hot Spring]
                     // Effect: Heal 5 HP.
@@ -174,14 +192,15 @@ public class ReturningBridge : KeineModCard
                     SfxCmd.Play("event:/sfx/enemy/enemy_attacks/lagavulin_matriarch/lagavulin_matriarch_cast");
                     await Cmd.Wait(0.75f);
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.9f, 0.6f, 0.24f, 0.9f), new Color(0.9f, 0.6f, 0.24f, 0.6f)));
-                    await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
                     await PowerCmd.Apply<StrengthPower>(choiceContext, CombatState.HittableEnemies, -2, Owner.Creature, this);
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
                     await Cmd.Wait(0.75f);
                     break;
 
                 // ============================================================
                 // ACT 2: HIVE
                 // ============================================================
+
                 case "KNOWLEDGE_DEMON":
                     // RE: Knowledge Demon [Curse of Knowledge]
                     // Effect: Choose one: Gain 3 Knowledge; or Gain 6 Knowledge and 6 Disintegration.
@@ -219,7 +238,7 @@ public class ReturningBridge : KeineModCard
                     if (creatureNode != null)
                     {
                         var child = NLargeMagicMissileVfx.Create(creatureNode.GetBottomOfHitbox(),new Color(0.27f, 0.23f, 0.34f));
-                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely((Node) child);
+                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(child);
                         await Cmd.Wait(child.WaitTime);
                     }
                     if (cardPlay.Target != null) await DamageCmd.Attack(35).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
@@ -247,6 +266,7 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 3: GLORY
                 // ============================================================
+
                 case "QUEEN":
                     // RE: Queen [You Are Mine]
                     // Effect: Apply 99 Frail, Weak and Vulnerable to ALL enemies.
@@ -304,13 +324,14 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 1: GENSOKYOSPIRE
                 // ============================================================
+
                 case "GENSOKYOSPIRE-ALICE":
                 {
                     // RE: Alice [Little Legion]
-                    // Effect: ALL players Summon 8.
+                    // Effect: ALL players Summon 7.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.9f, 0.7f, 0.17f, 0.9f), new Color(0.9f, 0.7f, 0.17f, 0.6f)));
                     foreach (var player in CombatState.Players)
-                        await OstyCmd.Summon(choiceContext, player, 8, this);
+                        await OstyCmd.Summon(choiceContext, player, 7, this);
                     await Cmd.Wait(0.75f);
                     break;
                 }
@@ -318,14 +339,15 @@ public class ReturningBridge : KeineModCard
                 case "GENSOKYOSPIRE-MEDICINE":
                 {
                     // RE: Medicine [Gassing Garden]
-                    // Effect: Apply 8 Poison to ALL enemies.
+                    // Effect: Apply 6 Poison and 2 Weak to ALL enemies.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.52f, 0.34f, 0.65f, 0.9f), new Color(0.52f, 0.34f, 0.65f,  0.6f)));
                     foreach (var enemy in CombatState.HittableEnemies)
                     {
-                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely((Node) NSmokePuffVfx.Create(enemy, NSmokePuffVfx.SmokePuffColor.Purple));
-                        NCombatRoom.Instance.CombatVfxContainer.AddChildSafely((Node) NGaseousImpactVfx.Create(NCombatRoom.Instance.GetCreatureNode(enemy).VfxSpawnPosition, new Color(0.52f, 0.34f, 0.65f)));
+                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokePuffVfx.Create(enemy, NSmokePuffVfx.SmokePuffColor.Purple));
+                        NCombatRoom.Instance.CombatVfxContainer.AddChildSafely(NGaseousImpactVfx.Create(NCombatRoom.Instance.GetCreatureNode(enemy).VfxSpawnPosition, new Color(0.52f, 0.34f, 0.65f)));
                     }
-                    await PowerCmd.Apply<PoisonPower>(choiceContext, CombatState.HittableEnemies, 8, Owner.Creature, this);
+                    await PowerCmd.Apply<PoisonPower>(choiceContext, CombatState.HittableEnemies, 6, Owner.Creature, this);
+                    await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 2, Owner.Creature, this);
                     await Cmd.Wait(0.75f);
                     break;
                 }
@@ -333,10 +355,11 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 2: GENSOKYOSPIRE
                 // ============================================================
+
                 case "GENSOKYOSPIRE-ARIYA":
                 {
                     // RE: Ariya [Stone Goddess]
-                    // Effect: Retain your entire hand at the end of your turn. Strength and Dexterity cannot be reduced.
+                    // Effect: Whenever a card in Retained, gain 3 Block. Your Strength and Dexterity cannot be reduced.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.55f, 0.35f, 0.25f, 0.9f), new Color(0.55f, 0.35f, 0.25f, 0.6f)));
                     await PowerCmd.Apply<StoneGoddessPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
                     await Cmd.Wait(0.75f);
@@ -354,7 +377,7 @@ public class ReturningBridge : KeineModCard
                         if (cardsToDiscard.Any())
                             await CardCmd.Discard(choiceContext, cardsToDiscard);
                     }
-                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely((Node) NHorizontalLinesVfx.Create(new Color("FFFFFF80"), 1));
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NHorizontalLinesVfx.Create(new Color("FFFFFF80"), 1));
                     SfxCmd.Play("event:/sfx/characters/ironclad/ironclad_whirlwind");
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.14f, 0.14f, 0.14f, 0.9f), new Color(0.14f, 0.14f, 0.14f, 0.6f)));
                     await CardPileCmd.Draw(choiceContext, MaxHandSizePatch.GetMaxHandSize(Owner, CardPile.MaxCardsInHand) - Owner.PlayerCombatState.Hand.Cards.Count, Owner);
@@ -383,10 +406,11 @@ public class ReturningBridge : KeineModCard
                 // ============================================================
                 // ACT 3: GENSOKYOSPIRE
                 // ============================================================
+
                 case "GENSOKYOSPIRE-RIN":
                 {
                     // RE: Rin [Vengeful Cat Spirit's Erratic Step]
-                    // Effect: Gain 4 Speedster. At the start of your turn, Create 1 Soul.
+                    // Effect: At the start of your turn, Create 1 Soul. Whenever you draw a card during your turn, deal 4 damage to a random enemy twice.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.56f, 0.15f, 0.22f, 0.9f), new Color(0.56f, 0.15f, 0.22f, 0.6f)));
                     await PowerCmd.Apply<ControlSpiritsPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
                     await PowerCmd.Apply<ErraticStepPower>(choiceContext, Owner.Creature, 4, Owner.Creature, this);
@@ -407,7 +431,7 @@ public class ReturningBridge : KeineModCard
                 case "GENSOKYOSPIRE-UTSUHO":
                 {
                     // RE: Utsuho [Subterranean Sun]
-                    // Effect: At the start of your turn, Exhaust up to 1 card, gain Energy and Strength equal to its cost (minimum 1).
+                    // Effect: Gain 6 Strength. At the start of your turn, Exhaust up to 1 card, gain Energy and Strength equal to its cost (minimum 1).
                     SfxCmd.Play("se_alert.wav".SoundEffectPath());
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.8f, 0.47f, 0.13f, 0.9f), new Color(0.8f, 0.47f, 0.13f, 0.6f)));
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NFireBurstVfx.Create(Owner.Creature, 1f));
@@ -424,6 +448,184 @@ public class ReturningBridge : KeineModCard
                     // Effect: Whenever you play a card, if it is: an Attack, gain 1 Strength; a Skill, gain 1 Thorns; a Power, gain 1 Buffer; any other, trigger ALL three.
                     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.65f, 0.9f, 0.55f, 0.9f), new Color(0.65f, 0.9f, 0.55f, 0.6f)));
                     await PowerCmd.Apply<SubterraneanRosePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+                
+                // ============================================================
+                // TOUHOU ANCIENTS
+                // ============================================================
+
+                case "TOUHOUANCIENTS-HAKUREI_REIMU_MONSTER":
+                {
+                    // RE: Reimu [Dream Seal]
+                    // Effect: Deal 3 damage to ALL enemies 6 times. ALL enemies lose 3 Strength.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(1f, 0f, 0f, 0.9f), new Color(1f, 0f, 0f, 0.6f)));
+                    SfxCmd.Play("se_cat00.wav".SoundEffectPath());
+                    await DamageCmd.Attack(3).WithHitCount(6).FromCard(this, cardPlay).TargetingAllOpponents(CombatState).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").WithHitVfxNode((Func<Creature, Node2D>)(t => (Node2D)NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, CombatState.HittableEnemies, -3, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-HINANAWI_TENSHI_MONSTER":
+                {
+                    // RE: Tenshi [State of Freedom from Worldly Thoughts]
+                    // Effect: Remove Weak, Vulnerable, and Frail. Gain 2 Buffer.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.24f, 0.45f, 0.75f, 0.9f), new Color(0.24f, 0.45f, 0.75f, 0.6f)));
+                    await PowerCmd.Remove<WeakPower>(Owner.Creature);
+                    await PowerCmd.Remove<VulnerablePower>(Owner.Creature);
+                    await PowerCmd.Remove<FrailPower>(Owner.Creature);
+                    await PowerCmd.Apply<BufferPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-HOURAISAN_KAGUYA_MONSTER":
+                {
+                    // RE: Kaguya [Dreamlike Paradise]
+                    // Effect: Create 1 random Puzzle. After playing it, take an extra turn after the current turn.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.1f, 0.1f, 0.1f, 0.9f), new Color(0.1f, 0.1f, 0.1f, 0.6f)));
+                    var puzzleModels = ModelDb.AllCards.Where(DreamlikeParadisePower.IsHouraiPuzzleCard).ToList();
+                    if (puzzleModels.Count == 0) break;
+                    await PowerCmd.Apply<DreamlikeParadisePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    var puzzleModel = Owner.RunState.Rng.CombatCardSelection.NextItem(puzzleModels);
+                    var puzzleCard = CombatState.CreateCard(puzzleModel, Owner);
+                    await CreateCmd.Execute(choiceContext, puzzleCard, Owner);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-INABA_TEWI_MONSTER":
+                {
+                    // RE: Tewi [Great Fortune Crest]
+                    // Effect: Whenever a card enters your Hand, it has a 25% chance to cost 1 less this turn.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.9f, 0.9f, 0.9f, 0.9f), new Color(0.9f, 0.9f, 0.9f, 0.6f)));
+                    await PowerCmd.Apply<GreatFortuneCrestPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-JUNKO_MONSTER":
+                {
+                    // RE: Junko [Lilies of Murderous Intent]
+                    // Effect: Exhaust any number of cards from your Hand and deal 6 damage to all enemies for each card Exhausted. Deal 10 damage instead if Exhausted at least 10 cards.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.63f, 0.22f, 0.63f, 0.9f), new Color(0.63f, 0.22f, 0.63f, 0.6f)));
+                    var handCount = PileType.Hand.GetPile(Owner).Cards.Count;
+                    if (handCount > 0)
+                    {
+                        var prefs = new CardSelectorPrefs(new LocString("card_selection", "TO_EXHAUST_ANY_KEINE"), 0, 999999999);
+                        var selectedCards = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, null, this)).ToList();
+                        foreach (var card in selectedCards)
+                            await CardCmd.Exhaust(choiceContext, card);
+                        if (selectedCards.Count > 0)
+                        {
+                            var baseDamage = 6;
+                            if (selectedCards.Count >= handCount)
+                                baseDamage = 10;
+                            await DamageCmd.Attack(baseDamage).FromCard(this, cardPlay).TargetingAllOpponents(CombatState).WithHitCount(selectedCards.Count).WithHitVfxNode((Func<Creature, Node2D>)(t => (Node2D)NGroundFireVfx.Create(t, VfxColor.Purple))).Execute(choiceContext);
+                        }
+                    }
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-KIJIN_SEIJA_MONSTER":
+                {
+                    // RE: Seija [This Side Down]
+                    // Effect: Add Replay to all basic Strikes and Defends everywhere, then play them.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.1f, 0.1f, 0.1f, 0.9f), new Color(0.1f, 0.1f, 0.1f, 0.6f)));
+                    var cardPiles = new[] { PileType.Hand.GetPile(Owner), PileType.Draw.GetPile(Owner), PileType.Discard.GetPile(Owner), PileType.Exhaust.GetPile(Owner), ScrollPile.Scroll.GetPile(Owner) };
+                    var cardsToPlay = cardPiles.SelectMany(p => p.Cards).Distinct().Where(c => c.IsBasicStrikeOrDefend).ToList();
+                    var originalReplayCounts = cardsToPlay.ToDictionary(c => c, c => c.BaseReplayCount);
+                    foreach (var card in cardsToPlay)
+                        card.BaseReplayCount = originalReplayCounts[card] + 1;
+                    foreach (var card in cardsToPlay)
+                        await CardCmd.AutoPlay(choiceContext, card, null);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-KIRISAME_MARISA_MONSTER":
+                {
+                    // RE: Marisa [Master Spark]
+                    // Effect: After you play 8 cards, deal 40 damage to all enemies.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(1f, 0.84f, 0f, 0.9f), new Color(1f, 0.84f, 0f, 0.6f)));
+                    await PowerCmd.Apply<ChargingPower>(choiceContext, Owner.Creature, 8, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_MONSTER":
+                {
+                    // RE: Medicine [Nerve Poison]
+                    // Effect: At the start of your turn, apply 3 Poison and 3 Tainted to all enemies.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.52f, 0.34f, 0.65f, 0.9f), new Color(0.52f, 0.34f, 0.65f, 0.6f)));
+                    await PowerCmd.Apply<NervePoisonPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-TOUTETSU_YUUMA_MONSTER":
+                {
+                    // RE: Yuuma [Dinner of Toutetsu, the Avaricious Beast God]
+                    // Effect: Consume up to 4 cards from your Draw Pile and gain 1 Strength and 1 Energy for each.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.72f, 0f, 0f, 0.9f), new Color(0.72f, 0f, 0f, 0.6f)));
+                    var drawPile = PileType.Draw.GetPile(Owner).Cards.ToList();
+                    if (drawPile.Count > 0)
+                    {
+                        var prefs = new CardSelectorPrefs(new LocString("card_selection", "TO_CONSUME_UPTO_KEINE"), 0, Math.Min(4, drawPile.Count));
+                        var selectedCards = (await CardSelectCmd.FromSimpleGrid(choiceContext, drawPile, Owner, prefs)).ToList();
+                        int consumedCount = 0;
+                        foreach (var card in selectedCards) if (await ConsumeCmd.SpecificCard(choiceContext, card, Owner, this) != null) consumedCount++;
+                        if (consumedCount > 0)
+                        {
+                            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, consumedCount, Owner.Creature, this);
+                            await PlayerCmd.GainEnergy(consumedCount, Owner);
+                        }
+                    }
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-WATARI_NINA_MONSTER":
+                {
+                    // RE: Nina [Artificial Disaster]
+                    // Effect: Gain 2 Artifact and 1 Creative AI.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.8f, 0.8f, 0.45f, 0.9f), new Color(0.8f, 0.8f, 0.45f, 0.6f)));
+                    await PowerCmd.Apply<ArtifactPower>(choiceContext, Owner.Creature, 2, Owner.Creature, this);
+                    await PowerCmd.Apply<CreativeAiPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-YORIGAMI_SHION_MONSTER":
+                {
+                    // RE: Shion [Mischance Scatter]
+                    // Effect: Apply 30 Doom to all enemies and take 50% less Attack damage from enemies whose Doom is at least your current HP.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(0.08f, 0.17f, 0.56f, 0.9f), new Color(0.08f, 0.17f, 0.56f, 0.6f)));
+                    await PowerCmd.Apply<DoomPower>(choiceContext, CombatState.HittableEnemies, 30, Owner.Creature, this);
+                    await PowerCmd.Apply<ConstantMisfortunePower>(choiceContext, Owner.Creature, 50, Owner.Creature, this);
+                    await Cmd.Wait(0.75f);
+                    break;
+                }
+
+                case "TOUHOUANCIENTS-YORIGAMI_JOON_MONSTER":
+                {
+                    // RE: Joon [Pluck Pigeon]
+                    // Effect: Gain 10 Gold per normal enemy or minion, 25 per Elite, and 50 per Boss. Create 1 My Shinies.
+                    NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NSmokyVignetteVfx.Create(new Color(1f, 0.83f, 0.31f, 0.9f), new Color(1f, 0.83f, 0.31f, 0.6f)));
+                    int gold = CombatState.HittableEnemies.Sum(enemy =>
+                    {
+                        if (enemy.IsSecondaryEnemy) return 10;
+                        if (enemy.Monster?.Id.Entry.StartsWith("TOUHOUANCIENTS-") == true) return 50;
+                        return Owner.RunState.CurrentRoom?.RoomType switch { RoomType.Elite => 25, RoomType.Boss => 50, _ => 10 };
+                    });
+                    VfxCmd.PlayOnCreatures(CombatState.HittableEnemies, "vfx/vfx_coin_explosion_regular");
+                    VfxCmd.PlayOnCreatures(CombatState.HittableEnemies, "vfx/vfx_coin_explosion_regular");
+                    if (gold > 0) await PlayerCmd.GainGold(gold, Owner);
+                    var myShinies = CombatState.CreateCard<MyShinies>(Owner);
+                    await CreateCmd.Execute(choiceContext,myShinies, Owner);
                     await Cmd.Wait(0.75f);
                     break;
                 }
